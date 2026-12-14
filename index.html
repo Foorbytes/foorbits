@@ -1,624 +1,575 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Foorbits 3D | Small prints. Loud personalities.</title>
-<meta name="description" content="Foorbits 3D makes original print-in-place toys: flexi creatures, poseable heroes, dragons and desk buddies. Free downloads on MakerWorld, seller license on Patreon.">
-<meta name="theme-color" content="#ffc72c">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/png" href="img/foorbits-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&display=swap">
-<style>
-/* Layout: a toy box tipped out on the table. Flat colour blocks in the four neon colours of the
-   Foorbits spool, thick ink outlines, photo cards tossed at angles like stickers, and one dark
-   strip of tape that carries the logo's night-and-neon mood. Faint horizontal stripes on the
-   colour blocks are layer lines. */
-:root {color-scheme:light;
-  --fb-paper: #f4f7ff;       /* cool white of a clean build plate */
-  --fb-ink: #17104a;         /* text on paper */
-  --fb-muted: #4a457c;
-  --fb-line: #17104a;        /* outlines and hard shadows */
-  --fb-card: #ffffff;        /* sticker backing */
-  --fb-card-ink: #17104a;
-  --fb-sun: #ffc72c;         /* spool flange yellow */
-  --fb-orange: #ff6b1a;      /* spool flange orange */
-  --fb-cyan: #27c7f4;        /* filament */
-  --fb-blue: #2456f5;        /* base glow */
-  --fb-pop-ink: #17104a;     /* text on the bright blocks, same in both themes */
-  --fb-on-blue: #ffffff;
-  --fb-night: #08061f;       /* the dark behind the logo */
-  --fb-night-ink: #f4f2ff;
-  --fb-night-muted: #b9b4e8;
-  --fb-layer: rgb(23 16 74 / 0.055);
-  --fb-display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
-  --fb-body: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --fb-wrap: 1180px;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foorbits 3D • Small prints. Loud personalities.</title>
+<meta name="description" content="Meet Cinderforge, Paddles and the rest of the Model shelf. Browse free MakerWorld models, see the finished prints and pick a print profile.">
+<meta name="theme-color" content="#0f0e10"><link rel="canonical" href="https://foorbits.com/">
+<link rel="icon" href="assets/brand.webp"><style>@font-face{font-family:Mona;src:url('assets/MonaSans.woff2') format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Departure;src:url('assets/Departure.woff2') format('woff2');font-display:swap}
+:root{--paper:#f7f5ef;--ink:#161519;--fire:#ff693c;--ash:#acaab1;--hair:#dad8d2;--edge:6.4vw;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:12px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}body,h1,h2,h3,p{margin:0}body{font:500 16px/1.5 Mona,Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}a{color:inherit;text-decoration:none}button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #418eff;outline-offset:4px}img,video{display:block;max-width:100%;object-fit:cover}svg{flex:none;vertical-align:middle}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.skip:focus{position:absolute;left:8px;top:5px;z-index:99;background:white;padding:10px}
+.wrap{width:min(calc(100% - 2 * var(--edge)),1380px);margin:auto}
+header,.hero,#guide,footer,dialog{color:white;background:#0f0e11}
+header{position:relative;z-index:4;border-bottom:1px solid #ffffff18}
+.head,nav,.brand,.topcta,.button,.facts,.actions,.toolbar,.outline,.filters,.more,.more a,.meta,.foot,.last,.choices,.moviebar,.dialogbar{display:flex;align-items:center}
+.head{height:82px;justify-content:space-between}
+.brand{gap:11px;white-space:nowrap}.brand img{border-radius:12px;width:45px;height:45px}.brand b{font-size:25px;font-weight:880;letter-spacing:-1.55px}.brand em{font-style:normal;color:var(--fire)}
+nav{gap:clamp(22px,3vw,52px)}nav a,.topcta,.foot a:not(.brand){font-size:15px;font-weight:660;letter-spacing:-.25px}nav a{padding:12px 0;color:#e4e2e5}
+.topcta,.button,.outline{justify-content:center;font-weight:735;gap:10px;letter-spacing:-.35px;border-radius:10px;min-height:50px;padding:0 23px;white-space:nowrap}
+.topcta{min-height:43px;padding:0 16px;border:1px solid #ffffff56;gap:12px}
+.topcta svg,.more svg,.outline svg,.foot svg{width:18px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0e0c0e}
+#stage{position:absolute;inset:0 0 0 32%;z-index:-1;touch-action:pan-y pinch-zoom}
+#stage img,#stage picture,#stage:after{position:absolute;inset:0;width:100%;height:100%}
+#stage img{object-position:50% 42%}
+#stage:after{content:'';background:linear-gradient(90deg,#0e0c0e,rgba(14,12,14,.76) 10%,transparent 42%),linear-gradient(0deg,#0e0c0e 0%,rgba(14,12,14,.78) 7%,transparent 38%),linear-gradient(180deg,#0e0c0e44,transparent 20%);pointer-events:none}
+#stage.print picture{visibility:hidden}
+#stage #real{width:92%;left:8%;object-fit:contain;object-position:50% 26%;height:86%;mask-image:linear-gradient(0deg,transparent,#000 14%,#000 91%,transparent)}
+.scene{height:clamp(570px,43.5vw,720px);position:relative;pointer-events:none;display:flex;align-items:center;padding-bottom:82px}
+.scene a,.scene button,#gallery{pointer-events:auto}
+.intro{max-width:56%}
+.kicker{font:400 12px/1.45 Departure,monospace;letter-spacing:1.1px;text-transform:uppercase;display:flex;align-items:center;gap:13px}
+.bars{width:23px;height:14px;display:inline-block;transform:skew(-23deg);background:repeating-linear-gradient(90deg,var(--fire) 0 5px,transparent 5px 9px)}
+.copper{color:#ff926c}
+h1,h2,h3{font-weight:850;line-height:1.02;letter-spacing:-.062em;text-wrap:balance}
+h1{font-size:clamp(64px,7.45vw,121px);font-variation-settings:'wdth' 89,'opsz' 42;letter-spacing:-.065em;margin:.2em 0 .235em -.045em}
+.intro p{font-size:clamp(18px,1.43vw,24px);line-height:1.45;letter-spacing:-.55px;color:#dfdcde;max-width:35ch}
+.actions{gap:24px;margin-top:33px}.button{min-height:54px;font-size:16px}
+.primary{background:var(--fire);color:#170d08}.film{padding:0 2px}.film span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff98;border-radius:50%}.film svg{width:17px}
+.facts{position:absolute;bottom:47px;gap:0;color:#d4d1d4;letter-spacing:-.2px;font-size:15px}
+.facts div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.facts div+div{border-left:1px solid #ffffff36;padding-left:24px;margin-left:24px}
+.facts b{font-size:22px;line-height:1.05;font-weight:760;color:white;letter-spacing:-1px}
+#gallery{position:absolute;bottom:35px;right:0}.viewline{display:flex;justify-content:space-between;margin-bottom:11px;text-shadow:0 1px 5px black}
+#counter{color:#e3deda}#angles{display:flex;gap:9px}
+#angles button{border:1px solid #ffffff62;border-radius:7px;width:clamp(62px,5.55vw,89px);height:clamp(46px,3.8vw,62px);overflow:hidden;background:#141214}
+#angles img{width:100%;height:100%;opacity:.72}#angles [aria-pressed=true]{outline:2px solid var(--fire);outline-offset:2px;border-color:transparent}
+#angles [aria-pressed=true] img,#angles button:hover img{opacity:1}
+.catalog{padding:72px 0 83px}
+.toolbar{justify-content:space-between;align-items:end;gap:20px}
+h2{font-size:clamp(46px,4.45vw,78px);font-variation-settings:'wdth' 95,'opsz' 38;margin:16px 0 0 -.038em}
+h2 span{color:var(--fire)}
+.outline{border:1px solid #b9b6ae;min-height:45px;font-size:15px;padding:0 17px}
+.filters,.choices{gap:8px;flex-wrap:wrap;margin:32px 0 27px}
+.filters button,.choices button{border:1px solid #c9c7c1;border-radius:30px;padding:8px 17px;min-height:43px;font-weight:660;font-size:15px;letter-spacing:-.25px}
+.filters [aria-pressed=true],.dark{background:#171619;border-color:#171619;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:39px 24px}
+.pick{display:block}.photo{aspect-ratio:1.5;overflow:hidden;border-radius:16px;background:#e6e1db}
+.photo img{height:100%;width:100%;transition:transform .4s}
+[data-key=ironbite] img{object-position:50% 43%;scale:1.38}
+.meta{align-items:start;justify-content:space-between;gap:12px;padding:20px 1px 0}
+.meta .kicker{font-size:11px;letter-spacing:.65px;color:#685f58}
+h3{font-size:clamp(23px,2vw,34px);line-height:1.12;letter-spacing:-.045em;margin-top:6px}
+.meta p{color:#605c59;font-size:15px;margin-top:5px}
+.go,#close,#menu{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.go{border:1px solid #c8c4bb;border-radius:50%}
+.more{justify-content:center;gap:30px;margin-top:50px}.more a{font-weight:720;gap:6px;min-height:44px}
+.guide,.seller{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:8%;padding-block:90px}
+#guide{background:radial-gradient(ellipse at 95% 20%,#3e251d,transparent 58%),#151416}
+.guideCopy p,.seller p{font-size:18px;max-width:43ch;letter-spacing:-.25px;margin-top:24px;line-height:1.55}
+.guideCopy p{color:#dbd8d9}.choices{margin-bottom:0}.choices button{border-color:#ffffff6b;min-height:46px}
+.choices [aria-pressed=true]{background:white;color:var(--ink)}
+.recipe{background:#252327;border:1px solid #ffffff26;border-radius:18px;overflow:hidden}.recipe img{width:100%;height:auto;aspect-ratio:2.27;object-position:center 52%}.recipe>div{padding:24px 30px 26px}.recipe h3{margin:0}
+.recipe p{margin:12px 0 22px;color:#e1ddde;font-size:16px}
+.recipe a{display:flex;align-items:center;gap:12px;border-top:1px solid #ffffff32;font-weight:700;min-height:58px}
+.recipe a svg{width:18px}.recipe a small{margin-left:auto;color:#d5d0d1;font-weight:540}
+.recipe>div>small{display:block;color:#c8c5c9;margin-top:14px;font-size:13px}
+.swatch{width:22px;height:22px;border-radius:100%;border:1px solid #ffffff58}
+.steel{background:#686870}.red{background:linear-gradient(135deg,#bf2922 50%,silver 50%)}.blue{background:#269ee0}.four{background:conic-gradient(#41be4c 0 25%,#b38a62 25% 50%,#efe3b0 50% 75%,#111 75%)}
+.seller{grid-template-columns:1fr 1fr}.seller h2{max-width:10ch}.seller p+p{margin-top:10px}.sharks img{width:100%;height:auto;aspect-ratio:1.21;border-radius:16px}.seller .button{display:inline-flex;margin-top:28px}
+footer{padding:52px 0 35px}.foot,.last{gap:28px}.foot>div{margin-left:auto;display:flex;gap:23px}.foot strong{font-weight:520;color:#d2ced3}.last{align-items:baseline;border-top:1px solid #ffffff27;margin-top:36px;padding-top:20px;color:#c2c0c5;font-size:14px}.last details{max-width:46ch}summary{cursor:pointer}.last p{margin-top:12px}.last a,.moviebar a{text-decoration:underline}
+dialog{width:min(95vw,1050px);padding:0;border:1px solid #ffffff30;border-radius:14px;max-height:95dvh}dialog::backdrop{background:#060406e8}
+.dialogbar,.moviebar{justify-content:space-between;gap:16px;padding:9px 18px}
+.moviebar{font-size:13px;color:#ccc9ce;padding-block:18px}.moviebar a{white-space:nowrap}
+video{width:100%;height:auto;max-height:70dvh;object-fit:contain;background:black}
+@media(hover:hover){nav a:hover,.film:hover,.recipe a:hover,.foot a:hover,summary:hover{color:#ff976c}.primary:hover{background:#ff9066}.topcta:hover,.outline:hover,.pick:hover .go,.filters button:hover,.dark:hover{color:#100b08;border-color:var(--fire);background:var(--fire)}.pick:hover img{transform:scale(1.04)}.more a:hover{text-decoration:underline}}
+@media(max-width:1000px){:root{--edge:4.5vw}.scene{height:540px}.facts div+div{padding-left:13px;margin-left:13px}.facts{font-size:14px}.facts b{font-size:19px}#angles button{width:55px}.grid{gap:32px 16px}.guide,.seller{gap:5%;grid-template-columns:.84fr 1fr}.foot{flex-wrap:wrap}.foot strong{display:none}.actions{gap:15px}.intro p{font-size:17px}h1{font-size:7.7vw}.head{height:73px}.brand b{font-size:22px}.topcta{font-size:14px}nav a{font-size:14px}.recipe>div{padding:22px}.guideCopy p,.seller p{font-size:16px}.filters{gap:5px}.filters button{font-size:14px;padding-inline:12px}}
+@media(max-width:800px){
+:root{--edge:5vw}.head{height:66px;gap:10px}.brand img{width:39px;height:39px}.brand b{font-size:21px;letter-spacing:-1px}.brand{gap:7px}.topcta{margin-left:auto;min-height:40px;padding:0 12px;gap:5px;font-size:14px}#menu{margin-right:-9px}#menu svg{width:26px;height:26px}
+nav{position:absolute;top:100%;left:0;width:100%;z-index:3;background:#141215;border-top:1px solid #ffffff29;justify-content:space-around;gap:0}
+nav a{font-size:14px;padding:15px 0}
+html:not(.active) header{margin-bottom:49px}.active nav:not(.open){display:none}
+.grid{grid-template-columns:repeat(2,1fr)}.guide,.seller{gap:35px;padding-block:62px;grid-template-columns:1fr}
+.guideCopy p,.seller p{max-width:60ch}.recipe img{aspect-ratio:2.05}.guideCopy h2 br{display:none}.guideCopy h2 br:after{content:' '}.seller h2{max-width:none}.sharks{order:2}.sharks img{aspect-ratio:1.6}.last{flex-wrap:wrap;gap:12px 22px}.foot>div{flex-wrap:wrap;gap:16px;margin-left:0}.foot{gap:16px}
 }
-
-
-
-body { margin: 0; background: var(--fb-paper); color: var(--fb-ink); font-family: var(--fb-body); font-size: 17px; line-height: 1.5; }
-.fb-page { overflow-x: clip; }
-.fb, .fb *, .fb *::before, .fb *::after { box-sizing: border-box; }
-.fb { font-family: var(--fb-body); font-weight: 500; --fb-focus: var(--fb-blue); }
-.fb p, .fb h1, .fb h2, .fb h3, .fb ul { margin: 0; padding: 0; }
-.fb ul { list-style: none; }
-.fb img { display: block; max-width: 100%; height: auto; }
-.fb a { color: inherit; }
-.fb :focus-visible { outline: 4px solid var(--fb-focus); outline-offset: 4px; border-radius: 12px; }
-.fb-wrap { max-width: var(--fb-wrap); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.fb-layers { background-image: repeating-linear-gradient(0deg, var(--fb-layer) 0 2px, transparent 2px 9px); }
-.fb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* ---------- chunky game-title lettering: fill on top, thick ink outline and drop behind ---------- */
-.fb-chunky { position: relative; display: inline-block; isolation: isolate; font-family: var(--fb-display); font-weight: 400; --fb-lh: 1.04; line-height: var(--fb-lh); letter-spacing: 0.01em; --fb-fill-a: #ffffff; --fb-fill-b: #e9efff; --fb-stroke: 0.2em; }
-.fb-chunky::before { content: attr(data-text); content: attr(data-text) / ""; position: absolute; left: 0; top: 0; width: 100%; z-index: -1; color: var(--fb-line); -webkit-text-stroke: var(--fb-stroke) var(--fb-line); stroke-linejoin: round; filter: drop-shadow(0 0.075em 0 var(--fb-line)); }
-.fb-chunky > span { display: block; background-image: linear-gradient(180deg, var(--fb-fill-a) 0 44%, var(--fb-fill-b) 62% 100%); background-size: 100% calc(var(--fb-lh) * 1em); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-.fb-chunky--sun { --fb-fill-a: #ffe066; --fb-fill-b: #ffc21a; }
-.fb-chunky--orange { --fb-fill-a: #ff8a3a; --fb-fill-b: #ff5a0a; }
-.fb-chunky--cyan { --fb-fill-a: #7fe3ff; --fb-fill-b: #27c7f4; }
-
-.fb-h2 { font-size: clamp(2.5rem, 7vw, 4.4rem); --fb-lh: 1.2; --fb-stroke: 0.17em; letter-spacing: 0.025em; word-spacing: 0.05em; transform: rotate(-1.5deg); transform-origin: left center; }
-.fb-lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 34em; font-weight: 700; }
-
-/* ---------- buttons: toy-button press ---------- */
-.fb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; font-family: var(--fb-display); font-size: 1.12rem; line-height: 1.1; letter-spacing: 0.02em; text-decoration: none; padding: 0.72em 1.25em 0.78em; border: 3px solid var(--fb-line); border-radius: 999px; background: #ffffff; color: var(--fb-pop-ink); box-shadow: 0 5px 0 var(--fb-line); cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
-.fb .fb-btn { color: var(--fb-pop-ink); }
-.fb-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--fb-line); }
-.fb-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--fb-line); }
-.fb .fb-btn--blue { background: var(--fb-blue); color: var(--fb-on-blue); }
-.fb-btn--orange { background: var(--fb-orange); }
-.fb-btn--sun { background: var(--fb-sun); }
-.fb-btn--big { font-size: clamp(1.15rem, 2vw, 1.35rem); padding: 0.8em 1.4em 0.86em; }
-.fb-btn--small { font-size: 0.98rem; padding: 0.55em 0.95em 0.6em; box-shadow: 0 4px 0 var(--fb-line); }
-.fb-btn svg { width: 1.05em; height: 1.05em; flex: none; }
-.fb .fb-btn:focus-visible { border-radius: 999px; }
-
-/* ---------- photo stickers ---------- */
-.fb-snap { background: #ffffff; border: 3px solid var(--fb-line); border-radius: 22px; padding: 9px; box-shadow: 6px 8px 0 var(--fb-line); }
-.fb-snap img, .fb-card__photo img, .fb-block__photo img { filter: saturate(1.12) contrast(1.04) brightness(1.03); }
-.fb-snap img { border-radius: 13px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.fb-logo-tile { display: block; background: var(--fb-night); border: 3px solid var(--fb-line); border-radius: 24%; overflow: hidden; box-shadow: 0 5px 0 var(--fb-line); aspect-ratio: 1; }
-.fb-logo-tile img { width: 100%; height: 100%; object-fit: cover; }
-
-/* ---------- header ---------- */
-.fb-header { background-color: var(--fb-sun); color: var(--fb-pop-ink); }
-.fb-header__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px 8px; }
-.fb-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-.fb-brand .fb-logo-tile { width: 54px; box-shadow: 0 4px 0 var(--fb-line); }
-.fb-brand__name { font-family: var(--fb-display); font-size: 1.6rem; line-height: 1; display: none; }
-.fb-header__links { display: flex; align-items: center; gap: 10px; }
-.fb-header__jump { display: none; font-weight: 900; text-decoration: none; padding: 0.4em 0.5em; }
-.fb-header__jump:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-@media (min-width: 560px) { .fb-brand__name { display: block; } }
-@media (min-width: 900px) { .fb-header__jump { display: block; } .fb-header__links { gap: 14px; } }
-
-/* ---------- hero ---------- */
-.fb-hero { background-color: var(--fb-sun); color: var(--fb-pop-ink); --fb-line: #17104a; }
-.fb-header { --fb-line: #17104a; }
-.fb-hero__grid { display: grid; gap: 34px; padding-block: 26px 92px; align-items: center; }
-.fb-hero__copy { container-type: inline-size; min-width: 0; width: 100%; max-width: 560px; display: grid; gap: 22px; justify-items: start; }
-.fb-hero__title { display: grid; justify-items: start; font-family: var(--fb-display); font-weight: 400; line-height: 1; }
-.fb-hero__small { font-size: clamp(1.7rem, 7.4vw, 2.5rem); font-size: clamp(1.7rem, 8.6cqw, 2.9rem); transform: rotate(-3deg); transform-origin: left bottom; margin-left: 0.15em; }
-.fb-hero__loud { font-size: 36vw; font-size: 42cqw; text-transform: uppercase; --fb-stroke: 0.13em; margin-top: 0.02em; letter-spacing: 0.02em; }
-.fb-hero__pers { font-size: 12vw; font-size: 13.6cqw; --fb-stroke: 0.2em; margin-top: 0.1em; }
-.fb-hero__cta { display: flex; flex-wrap: wrap; gap: 14px 14px; }
-.fb-hero__note { font-size: 0.95rem; font-weight: 700; }
-.fb-fan { position: relative; width: 100%; max-width: 640px; aspect-ratio: 10 / 9; justify-self: center; }
-.fb-fan .fb-snap { position: absolute; }
-.fb-fan__a { width: 76%; left: 3%; top: 21%; transform: rotate(-3deg); z-index: 3; }
-.fb-fan__b { width: 45%; right: 1%; top: 1%; transform: rotate(6deg); z-index: 2; }
-.fb-fan__c { width: 43%; right: 0; bottom: 1%; transform: rotate(-5deg); z-index: 4; }
-.fb-fan__logo { position: absolute; width: 27%; left: 0; top: 4%; transform: rotate(-8deg); z-index: 5; box-shadow: 5px 7px 0 var(--fb-line); }
-@media (max-width: 520px) { .fb-snap { border-radius: 18px; padding: 7px; box-shadow: 4px 6px 0 var(--fb-line); } .fb-snap img { border-radius: 11px; } }
-@media (min-width: 900px) {
-  .fb-hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; padding-block: 34px 112px; }
-  .fb-fan { justify-self: end; }
+@media(min-width:721px) and (max-width:880px){.facts{font-size:13px}.facts b{font-size:17px}#angles{gap:7px}#angles button{width:48px}.actions .button{font-size:14px}.actions .primary{padding:0 15px}.intro{max-width:66%}.intro p{font-size:16px}}
+@media(max-width:720px){
+#stage{inset:0 0 auto;height:clamp(290px,82vw,410px)}#stage:after{background:linear-gradient(0deg,#0e0c0e 1%,#0e0c0eb3 14%,transparent 40%)}
+#stage #real{height:100%;width:100%;left:0;object-position:50% 0;mask-image:none;object-fit:cover}
+#stage img{object-position:49% 42%}
+.scene{display:flex;flex-direction:column;align-items:flex-start;height:auto;padding:clamp(234px,65vw,340px) 0 31px}
+#gallery{order:-1;position:relative;bottom:auto;width:100%;margin-bottom:24px}
+#angles{gap:9px;justify-content:center}
+#angles button{width:min(15.6vw,83px);height:clamp(44px,11.7vw,57px)}
+.viewline{margin-bottom:9px;justify-content:center}.viewline span{font-size:11px}
+#description{padding:4px 9px;background:#0e0c0edb;border:1px solid #ffffff35;border-radius:5px}
+#counter{display:none}
+.intro{max-width:100%;width:100%}.kicker{font-size:11px;letter-spacing:.85px}.bars{height:12px}
+h1{font-size:clamp(46px,14vw,80px);margin-top:11px;margin-bottom:12px}
+.intro p{font-size:clamp(15px,4.2vw,18px);line-height:1.48;letter-spacing:-.3px;max-width:none}
+.actions{gap:22px;margin-top:22px}.actions .button{font-size:15px;min-height:48px}.primary{padding:0 16px;gap:8px}.film{gap:8px}.film span{height:29px;width:29px}
+.facts{position:relative;bottom:auto;margin-top:28px;width:100%;justify-content:space-between;max-width:420px;border-top:1px solid #ffffff30;padding-top:21px}
+.facts div{gap:5px}.facts div+div{margin-left:0;padding-left:4vw}.facts b{font-size:18px}
+.catalog{padding:43px 0 52px}
+.toolbar{align-items:start;gap:12px;position:relative}.toolbar .kicker{min-height:25px}
+h2{font-size:clamp(34px,9.3vw,50px);margin-top:12px}.filters{margin:22px 0 20px;gap:7px}.filters button{padding:7px 12px;font-size:14px;min-height:41px}
+#shuffle{font-size:13px;gap:5px;position:absolute;top:-9px;right:0;padding:0 9px;min-height:41px}
+.grid{gap:24px 13px}.photo{border-radius:11px;aspect-ratio:1.25}.meta{padding:12px 0 0;gap:0;display:block;position:relative}.meta .kicker{font-size:9px;letter-spacing:.1px;min-height:18px;padding-right:17px}.go{position:absolute;right:0;top:12px;border:none;width:16px;height:16px}.go svg{width:16px}.meta h3{margin-top:3px;font-size:clamp(19px,5vw,26px)}.meta p{font-size:13px;line-height:1.35;margin-top:4px}
+.more{flex-direction:column;gap:12px;margin-top:34px}.guide,.seller{padding-block:48px;gap:26px}.choices{margin:20px 0 0}.recipe>div{padding:18px}.recipe a{font-size:15px;gap:8px}.recipe p{font-size:15px}.recipe>div>small{font-size:12px}
+.moviebar{flex-wrap:wrap}.foot,.last{flex-direction:column;align-items:start}.foot a:not(.brand){font-size:14px}.foot svg{width:14px}.last{margin-top:22px}.last summary{min-height:32px}
 }
-
-/* ---------- stats tape ---------- */
-.fb-tape { position: relative; z-index: 2; margin-top: -50px; }
-.fb-tape__strip { background: var(--fb-night); color: var(--fb-night-ink); transform: rotate(-1.6deg); margin-inline: -4vw; padding-inline: 4vw; border-block: 3px solid var(--fb-line); box-shadow: 0 8px 0 rgb(23 16 74 / 0.18); }
-.fb-tape__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; padding-block: 20px 18px; }
-.fb-tape__num { display: block; font-family: var(--fb-display); font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.fb-tape__item:nth-child(1) .fb-tape__num { color: var(--fb-orange); text-shadow: 0 0 22px rgb(255 107 26 / 0.55); }
-.fb-tape__item:nth-child(2) .fb-tape__num { color: var(--fb-sun); text-shadow: 0 0 22px rgb(255 199 44 / 0.5); }
-.fb-tape__item:nth-child(3) .fb-tape__num { color: var(--fb-cyan); text-shadow: 0 0 22px rgb(39 199 244 / 0.55); }
-.fb-tape__item:nth-child(4) .fb-tape__num { color: #ffffff; text-shadow: 0 0 22px rgb(36 86 245 / 0.9); }
-.fb-tape__label { font-weight: 900; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fb-night-muted); }
-.fb-tape__src { grid-column: 1 / -1; font-size: 0.8rem; font-weight: 700; color: var(--fb-night-muted); }
-@media (min-width: 760px) {
-  .fb-tape__list { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.8fr); align-items: end; padding-block: 26px 24px; }
-  .fb-tape__src { grid-column: auto; text-align: right; padding-bottom: 4px; }
+@media(max-width:374px){.topcta{padding:0 8px;font-size:12px}.head{gap:7px}.actions{gap:12px}.actions .button{font-size:14px}.primary{padding:0 11px}.facts{font-size:12px}.facts div+div{padding-left:9px}.facts b{font-size:16px}.toolbar .kicker{font-size:9px;letter-spacing:.2px}.meta .kicker{font-size:8px}.brand b{font-size:19px}.intro p br{display:initial}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}.pick:hover img{transform:none}}
+h1{letter-spacing:-.017em;font-weight:790;font-size:clamp(61px,6.9vw,112px)}
+h2{letter-spacing:-.029em;font-weight:785}
+h3,.brand b{letter-spacing:-.032em;font-weight:770}
+#stage{left:34%}
+#gallery{right:0}
+.facts a{border-bottom:1px solid #ffffff69;display:flex;align-items:center;gap:4px;margin-left:25px;color:#fff}
+.facts a svg{width:16px}
+@media(max-width:1000px){.facts a{display:none}}
+@media(max-width:720px){h1{font-size:clamp(45px,14.85vw,78px)}#stage{left:0}.photo{aspect-ratio:1.31}.catalog{padding-top:40px}.meta h3{letter-spacing:-.023em}}
+@media(max-width:600px){.actions{justify-content:flex-start}.primary{font-size:15px}#guide .guideCopy h2{font-size:8.65vw}}
+@media(max-width:370px){.actions .button{font-size:13px}}
+.toolbar .kicker{width:max-content}
+@media(min-width:721px){#stage #real{width:auto;max-width:96%;margin:auto;top:-10%;left:4%;mask-image:linear-gradient(0deg,transparent,#000 13%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 13%,#000 92%,transparent);mask-composite:intersect}}
+@media(max-width:720px){.filters button{min-height:44px}#stage #real{object-fit:contain;object-position:50% 10%}.topcta{min-height:44px}}
+@media(max-width:360px){.toolbar .kicker{font-size:10px}#shuffle{font-size:12px;padding-inline:7px}.intro p br{display:initial}}
+@media(max-width:560px){.guideCopy h2 br{display:none}}
+#stage picture,#stage img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+#stage{cursor:grab}
+#stage:active{cursor:grabbing}
+article:is([data-key=bongo],[data-key=bonkley],[data-key=scruffles],[data-key=mohawg],[data-key=jinglehoof],[data-key=tuskins],[data-key=stitchling],[data-key=nibbles],[data-key=orca],[data-key=rumble],[data-key=woolybean],[data-key=magmaw]) .photo{aspect-ratio:4/3}
+/* Title treatment and film */
+#wake,.embers{position:absolute;inset:0;height:100%;width:100%;max-height:none;object-fit:cover;object-position:50% 42%;pointer-events:none}
+.embers i{position:absolute;bottom:10%;opacity:0;width:3px;height:5px;border-radius:50%;background:#ffba63;box-shadow:0 0 7px 2px #ff451d;animation:rise 2s ease-out both}
+@keyframes rise{15%{opacity:.85}100%{transform:translate(55px,-320px) rotate(120deg);opacity:0}}
+.intro .kicker{letter-spacing:2.2px;color:#ffc082;gap:10px}
+.intro h1{margin:13px 0 22px -1%;width:min(44vw,700px)}h1 img{width:100%;height:auto}
+.facts a{min-height:40px;font-weight:690;font-size:14px}
+.actions{margin-top:26px}.scene{height:clamp(610px,46vw,780px)}
+#angles img{object-position:center}
+#description{letter-spacing:.4px}
+.toolbar h2{font-size:clamp(38px,4.15vw,72px)}
+.filters{margin-bottom:15px}
+#collectionnote{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:15px;color:#554f48}
+#storylink,.secondary a,#swap{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-weight:690;white-space:nowrap}
+#storylink svg,.secondary svg{width:16px}#storylink{color:#211917}
+.grid article{position:relative;min-width:0}
+.pick:after{position:absolute;inset:0;content:'';border-radius:15px}
+.go{width:auto;padding:0 13px;border-radius:8px;gap:6px;display:flex;position:relative;z-index:1;align-items:center;justify-content:center;font-size:14px;font-weight:690}
+.go svg{width:16px;height:16px}
+[data-key=grumbles] img{object-position:50% 0;scale:1.12;transform-origin:center top}
+[data-key=gammaguy] img{scale:1.19;object-position:center 53%}
+@media(hover:hover){.go:hover{background:var(--ink);border-color:var(--ink);color:white}.grid article:has(.pick:hover) img{transform:scale(1.05)}#storylink:hover,.secondary a:hover,#swap:hover,.pick:hover{text-decoration:underline;text-underline-offset:4px}}
+/* Print inspection */
+.guide{display:block;padding-block:78px}
+.guideCopy{position:relative}.choices{position:absolute;bottom:0;right:0}
+.recipe{display:grid;grid-template-columns:.8fr 1fr;gap:7%;background:none;border:none;margin-top:36px;border-radius:0;align-items:center}
+.recipe .instructions{padding:0}
+.recipe p{line-height:1.6;max-width:50ch}
+.recipe .instructions p+p{margin-top:-8px}
+.recipe a{min-height:62px}
+.recipe a:nth-of-type(2){border-bottom:1px solid #ffffff32}
+.turn{margin:0;min-width:0;position:relative;background:#110e10;border-radius:18px;overflow:hidden;border:1px solid #ffffff24}
+.turn img{width:100%;aspect-ratio:4/3;height:auto}
+#spin{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;-webkit-user-drag:none}
+#spin:active{cursor:grabbing}
+.turn figcaption,.scrub{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.turn figcaption{padding:0 24px;margin-top:-8px;color:#ffb791}
+#paddles figcaption{margin:0;padding-block:10px}
+#degree{font:14px Departure,monospace;color:white}
+.scrub{gap:16px;padding:8px 20px 0}
+.scrub button,#dismiss{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid #ffffff45}
+.scrub button:hover,#dismiss:hover{background:#ffffff26}
+#dial{width:100%;min-width:0;accent-color:var(--fire);margin:0;height:40px;cursor:ew-resize}
+.turn .how{font-size:13px;color:#d4ccd0;text-align:center;margin:0 auto 18px}
+.rotation{margin:-4% 0 -3%}
+#guide{background:radial-gradient(ellipse at 76% 42%,#46201a 0%,transparent 55%),#131113}
+#guide:focus{outline:none}
+#patreon{background:#f1ebde;overflow:hidden}
+.seller{grid-template-columns:1fr 1fr;gap:9%;padding-block:120px}
+.seller h2{max-width:14ch;font-size:clamp(42px,4.1vw,74px)}
+.prints{position:relative;aspect-ratio:1.28}
+.prints figure{position:absolute;margin:0;width:62%;padding:1.6% 1.6% 4%;background:#fffdf6;box-shadow:0 6px 14px #28160f26,0 2px 4px #28160f12}
+.prints img{width:100%;height:auto;aspect-ratio:4/3}
+.prints figure:first-child{z-index:2;left:-1%;top:8%;width:74%;transform:rotate(-8deg)}
+.prints figure:nth-child(2){top:-7%;right:-4%;transform:rotate(9deg)}
+.prints figure:nth-child(3){z-index:3;bottom:-9%;right:-2%;transform:rotate(5deg);width:54%}
+.prints figure:first-child:after,.prints figure:last-child:after{content:'';position:absolute;left:33%;top:-5%;width:31%;height:10%;background:#e2caa3c7;transform:rotate(4deg)}
+/* Character sheets */
+#detail{background:#181619;width:min(94vw,1030px)}
+#detail .dialogbar{border-bottom:1px solid #ffffff20;padding:12px 22px;color:#ffb08a}
+#dismiss{color:white}
+.spread{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding:30px}
+.frames{min-width:0}.frames img{width:100%;height:auto;border-radius:10px;max-height:51dvh;object-fit:contain}
+#reel,.secondary{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+#reel button{border:1px solid #ffffff47;color:white;padding:8px 12px;border-radius:18px;font-size:13px;min-height:40px}
+#reel [aria-pressed=true]{background:white;color:#161417}
+.bio h2{font-size:clamp(33px,3.6vw,57px);margin-top:2px}
+#tale{font-size:18px;color:#eee8e1;margin-top:14px}
+.note{margin:24px 0;padding:18px 0 0;border-top:1px solid #ffffff29}.note b{color:#ffb08a;font-weight:400}
+#tip{color:#ded9de;margin-top:8px}
+.secondary{font-size:14px;gap:4px 20px;margin-top:6px}
+@media(max-width:1150px){.facts div+div{padding-left:13px;margin-left:13px}.facts a{margin-left:16px;font-size:13px}.facts{font-size:14px}.facts b{font-size:19px}.go{padding-inline:9px}.meta .kicker{font-size:10px}.meta{gap:5px}}
+@media(min-width:721px) and (max-width:1000px){.scene{height:554px}.facts a{position:absolute;bottom:42px;left:0;margin:0;display:flex}.facts{bottom:35px}.intro h1{width:48vw}.scene{padding-bottom:108px}.seller .button{padding-inline:14px;font-size:14px}.recipe{gap:4%;grid-template-columns:1fr 1fr}.meta{flex-direction:column}.meta .go{margin-top:6px}.turn .how{font-size:12px}.spread{padding:22px}}
+@media(max-width:800px){.recipe{grid-template-columns:1fr;gap:24px}.recipe .instructions p{max-width:60ch}.seller{grid-template-columns:1fr;gap:48px;padding-block:70px 95px}.prints{order:2;width:88%;margin:auto;max-width:500px}.seller h2{max-width:19ch}.spread{display:block;padding:18px}.frames img{max-height:32dvh}.bio{padding-top:16px}.bio #tale{font-size:16px;margin-top:10px}.note{margin:14px 0;padding-top:12px}.bio #tip{font-size:15px}.dialogbar{position:sticky;top:0;z-index:1;background:#181619}#detail .dialogbar{padding:7px 16px}}
+@media(max-width:720px){
+.scene{height:auto;padding-top:clamp(220px,62vw,340px);padding-bottom:18px}
+#gallery{margin-bottom:21px}
+.intro h1{width:min(100%,475px);margin:9px 0 13px -1%}
+.intro .kicker img{width:23px;height:23px}.intro .kicker{letter-spacing:1.4px;font-size:10px}
+.actions{margin-top:19px}
+.facts{flex-wrap:wrap;margin-top:22px;padding-top:17px}.facts a{display:flex;margin:8px 0 0;width:100%;justify-content:center;color:#ffac86;border-bottom:0;font-size:14px;min-height:44px}
+.toolbar h2{font-size:clamp(35px,8.9vw,51px);max-width:18ch}
+.filters{margin:22px 0 14px}.filters button{padding:6px 10px;font-size:13px}
+#collectionnote{display:block;font-size:14px;margin-bottom:14px}
+.meta{position:static;display:block}.meta .kicker{padding-right:0}
+.go{margin-top:12px;min-height:44px;border:1px solid #c8c4bb;inset:auto;justify-content:center;font-size:14px}
+.grid article{display:flex;flex-direction:column}.meta{flex:1;display:flex;flex-direction:column;align-items:stretch}
+[data-key=grumbles] img{scale:1.23}
+.choices{position:static;margin-top:22px}.recipe{margin-top:26px}.guide{padding-block:50px}.recipe a{min-height:56px}
+.turn figcaption{padding-inline:16px}.turn .how{font-size:12px}
+.seller{padding-block:53px 75px;gap:42px}.seller h2{font-size:clamp(36px,9vw,48px)}.seller .button{font-size:15px;padding-inline:12px;white-space:normal}
+#detail .button{font-size:15px;padding-inline:12px}.secondary{font-size:13px}
 }
-
-/* ---------- featured ---------- */
-.fb-feat { padding-block: 84px 72px; }
-.fb-feat__head { display: grid; gap: 18px; align-items: end; margin-bottom: 52px; }
-.fb-feat__head > div { display: grid; gap: 16px; min-width: 0; }
-.fb-shuffle svg { transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.3, 1); }
-.fb-shuffle.is-busy svg { transform: rotate(360deg); }
-.fb-feat__grid { display: grid; gap: 44px 30px; grid-template-columns: minmax(0, 1fr); }
-.fb-card { position: relative; display: block; text-decoration: none; background: var(--fb-card); color: var(--fb-card-ink); border: 3px solid var(--fb-line); border-radius: 26px; padding: 11px 11px 20px; box-shadow: 6px 8px 0 var(--fb-line); transform: rotate(calc(var(--fb-tilt, 0deg) * var(--fb-tilt-scale, 0.5))); transition: transform 0.22s cubic-bezier(0.2, 1.3, 0.3, 1), box-shadow 0.22s ease; width: calc(100% - 8px); max-width: 440px; }
-.fb .fb-card { color: var(--fb-card-ink); }
-.fb-card { justify-self: start; }
-.fb-card:nth-child(even) { justify-self: end; }
-.fb-card__photo { display: block; border: 3px solid var(--fb-line); border-radius: 17px; overflow: hidden; background: var(--fb-paper); }
-.fb-card__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.fb-card__tag { position: absolute; z-index: 2; left: 18px; top: -21px; transform: rotate(-4deg); font-family: var(--fb-display); font-size: 0.98rem; letter-spacing: 0.03em; line-height: 1; padding: 0.42em 0.8em 0.48em; border: 3px solid var(--fb-line); border-radius: 999px; background: var(--fb-sun); color: var(--fb-pop-ink); box-shadow: 0 0 0 3px var(--fb-card), 2px 5px 0 3px var(--fb-line); }
-.fb-card__tag[data-shelf="art"] { background: var(--fb-orange); }
-.fb-card__tag[data-shelf="echo"] { background: var(--fb-blue); color: var(--fb-on-blue); }
-.fb-card__tag[data-shelf="pals"] { background: var(--fb-sun); }
-.fb-card__tag[data-shelf="desk"] { background: var(--fb-cyan); }
-.fb-card__new { position: absolute; z-index: 3; right: 14px; top: -24px; transform: rotate(7deg); font-family: var(--fb-display); font-size: 1.02rem; letter-spacing: 0.05em; line-height: 1; padding: 0.5em 0.85em 0.56em; border: 3px solid var(--fb-line); border-radius: 999px; background: var(--fb-night); color: var(--fb-sun); box-shadow: 0 0 0 3px var(--fb-card), 2px 5px 0 3px var(--fb-line); }
-.fb-card__body { display: grid; gap: 6px; padding: 16px 9px 0; }
-.fb-card__name { font-family: var(--fb-display); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 1.95rem); line-height: 1.05; }
-.fb-card__hook { font-weight: 700; color: var(--fb-muted); }
-.fb-card__go { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 8px; font-weight: 900; }
-.fb-card__go i { display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--fb-blue); color: var(--fb-on-blue); border: 2px solid var(--fb-line); transition: transform 0.2s ease; }
-.fb-card__go svg { width: 0.95em; height: 0.95em; }
-@media (hover: hover) {
-  .fb-card:hover { transform: rotate(0deg) translateY(-8px); box-shadow: 9px 15px 0 var(--fb-line); }
-  .fb-card:hover .fb-card__go i { transform: translateX(5px); }
+@media(max-width:390px){.intro p{font-size:14.8px}.turn .how{font-size:11px}.turn .kicker,.meta .kicker{font-size:9px;letter-spacing:0}.go{margin-top:9px}.seller .button{font-size:14px}}
+.intro h1{position:relative;aspect-ratio:4.55;margin-block:17px 23px;width:min(41vw,660px)}
+.intro h1 img{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none}
+[data-key=grumbles] .photo img{scale:1.32;transform-origin:57% 0}
+.viewline{align-items:center}
+#quick{font-size:14px;min-height:38px;display:flex;align-items:center;gap:7px;padding:0 9px;border-radius:8px;border:1px solid #ffffff55;background:#100d0dc9;backdrop-filter:blur(8px)}
+#quick svg{width:17px}#quick:hover{background:#302624}
+#counter{display:none}
+#stage.print~.scene #quick{display:none}
+#stage.print~.scene #counter{display:block}
+#stage.print~.scene #description{color:white}
+#collectionnote.featured{background:#131015;isolation:isolate;color:#fff;border-radius:15px;overflow:hidden;position:relative;padding:28px 4%;min-height:192px;justify-content:start;gap:5%;margin-top:30px}
+#collectionnote.featured:before{position:absolute;content:'';inset:0;background:linear-gradient(90deg,#100f14 12%,#100f14dd 39%,transparent 84%),var(--banner) right 36% / 64% auto no-repeat;z-index:-1}
+#collectionnote.featured .mark{width:17%;height:128px;object-fit:contain}
+#collectionnote.featured p{font-size:clamp(21px,2vw,30px);max-width:26ch;font-weight:690;letter-spacing:-.04em;line-height:1.15;text-wrap:balance}
+#collectionnote.featured #storylink{color:#ffb492;margin-top:8px}
+#collectionnote:not(.featured)>div{display:contents}
+#collectionnote:not(.featured) .mark{display:none}
+#collectionnote.featured[data-i="3"] p{max-width:23ch}
+.turn img{pointer-events:auto}
+#detail{box-shadow:0 40px 120px #0009}
+#detail .frames img{background:#100f11}
+@media(max-width:1000px) and (min-width:721px){.intro h1{width:46vw}#quick{font-size:13px;padding:0 6px}#gallery .kicker{font-size:10px}}
+@media(max-width:720px){.intro h1{width:min(100%,475px);margin-block:13px 16px}.viewline{justify-content:center;gap:8px}#quick{font-size:12px;min-height:36px}#description{padding:9px 10px;font-size:10px}#stage.print~.scene #counter{display:none}
+[data-key=grumbles] .photo img{scale:1.51;transform-origin:65% top}
+#collectionnote.featured{padding:17px;margin:20px 0;display:flex;align-items:start;flex-direction:column;gap:8px}
+#collectionnote.featured .mark{width:106px;height:64px;object-position:left}
+#collectionnote.featured p{font-size:18px;max-width:18ch}
+#collectionnote.featured:before{background:linear-gradient(90deg,#100f14 1%,#100f14ce 40%,transparent 95%),var(--banner) 25% 50% / cover no-repeat}
+#collectionnote.featured #storylink{margin-top:4px}
 }
-.fb-card.is-in { animation: fb-deal-in 0.55s cubic-bezier(0.2, 1.25, 0.35, 1) backwards; animation-delay: calc(var(--fb-i, 0) * 90ms); }
-.fb-card.is-out { animation: fb-toss-out 0.26s ease-in forwards; animation-delay: calc(var(--fb-i, 0) * 45ms); }
-@keyframes fb-deal-in { from { opacity: 0; transform: translate(34vw, -40px) rotate(22deg) scale(0.86); } }
-@keyframes fb-toss-out { to { opacity: 0; transform: translate(-26px, 70px) rotate(-12deg) scale(0.92); } }
-.fb-feat__more { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
-.fb-feat__more p { font-weight: 700; color: var(--fb-muted); }
-@media (min-width: 760px) { .fb-feat__head { grid-template-columns: minmax(0, 1fr) auto; } }
-@media (min-width: 900px) {
-  .fb-feat__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; --fb-tilt-scale: 1; }
-  .fb-card { width: 100%; justify-self: auto; box-shadow: 7px 9px 0 var(--fb-line); }
-  .fb-card:nth-child(even) { justify-self: auto; margin-top: 34px; }
-}
-
-/* ---------- collections ---------- */
-.fb-shelves { background-color: var(--fb-cyan); color: var(--fb-pop-ink); --fb-line: #17104a; --fb-focus: #17104a; padding-block: 76px 88px; }
-.fb-shelves__head { display: grid; gap: 16px; margin-bottom: 40px; }
-.fb-shelves__grid { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
-.fb-block { display: grid; grid-template-columns: 40% minmax(0, 1fr); grid-template-areas: "photo name" "line line" "chip chip"; gap: 12px 14px; align-items: center; text-decoration: none; border: 3px solid var(--fb-line); border-radius: 24px; padding: 12px 12px 16px; box-shadow: 6px 8px 0 var(--fb-line); background: #ffffff; color: var(--fb-pop-ink); transition: transform 0.2s cubic-bezier(0.2, 1.3, 0.3, 1); }
-.fb .fb-block { color: var(--fb-pop-ink); }
-.fb-block--art { background: var(--fb-orange); }
-.fb-block--echo { background: var(--fb-blue); }
-.fb .fb-block--echo { color: var(--fb-on-blue); }
-.fb-block--pals { background: var(--fb-sun); }
-.fb-block__photo { grid-area: photo; display: block; border: 3px solid var(--fb-line); border-radius: 14px; overflow: hidden; background: #ffffff; }
-.fb-block__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.fb-block--echo .fb-block__photo img { object-position: 22% 50%; }
-.fb-block__text { display: contents; }
-.fb-block__name { grid-area: name; font-family: var(--fb-display); font-weight: 400; font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.04; }
-.fb-block__line { grid-area: line; font-weight: 700; font-size: 1rem; line-height: 1.4; padding-inline: 4px; }
-.fb-block__chip { grid-area: chip; justify-self: start; display: inline-flex; align-items: center; gap: 0.45em; margin-left: 4px; font-weight: 900; font-size: 0.88rem; padding: 0.32em 0.8em; border-radius: 999px; background: #ffffff; color: var(--fb-pop-ink); border: 2px solid var(--fb-line); }
-.fb-block__chip svg { width: 0.9em; height: 0.9em; }
-@media (hover: hover) { .fb-block:hover { transform: translateY(-6px) rotate(-0.8deg); } }
-@media (min-width: 640px) {
-  .fb-block { grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: none; gap: 24px; padding: 16px; border-radius: 28px; }
-  .fb-block__photo { grid-area: auto; border-radius: 16px; }
-  .fb-block__text { display: grid; gap: 8px; min-width: 0; justify-items: start; }
-  .fb-block__name, .fb-block__line, .fb-block__chip { grid-area: auto; }
-  .fb-block__line { font-size: 1.06rem; padding-inline: 0; }
-  .fb-block__chip { margin: 4px 0 0; }
-}
-@media (min-width: 980px) {
-  .fb-shelves__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 34px 30px; align-items: center; }
-  .fb-block { grid-column: span 7; grid-template-columns: 58% minmax(0, 1fr); padding: 18px; }
-  .fb-block--tall { grid-column: span 5; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .fb-block--tall .fb-block__photo img { aspect-ratio: 16 / 9; object-position: 50% 50%; }
-  .fb-block--tall .fb-block__text { padding: 0 6px 6px; }
-  .fb-block:nth-child(1) { transform: rotate(-0.8deg); }
-  .fb-block:nth-child(2) { transform: rotate(1deg); }
-  .fb-block:nth-child(3) { transform: rotate(0.7deg); }
-  .fb-block:nth-child(4) { transform: rotate(-0.9deg); }
-}
-
-/* ---------- Patreon ---------- */
-.fb-patreon { padding-block: 92px 96px; }
-.fb-patreon__grid { display: grid; gap: 48px; align-items: center; }
-.fb-patreon__copy { display: grid; gap: 22px; min-width: 0; justify-items: start; }
-.fb-patreon__snap { width: min(90%, 400px); transform: rotate(-3deg); margin-top: 14px; position: relative; }
-.fb-patreon__snap figcaption { position: absolute; right: -14px; bottom: -16px; transform: rotate(4deg); font-family: var(--fb-display); font-size: 1rem; line-height: 1.1; padding: 0.45em 0.8em 0.5em; background: var(--fb-sun); color: var(--fb-pop-ink); border: 3px solid var(--fb-line); border-radius: 12px; box-shadow: 0 3px 0 var(--fb-line); max-width: 78%; }
-.fb .fb-patreon__snap { margin-top: 14px; margin-bottom: 0; }
-.fb-ticket { position: relative; background-color: var(--fb-orange); color: var(--fb-pop-ink); --fb-line: #17104a; --fb-focus: #17104a; border: 3px solid var(--fb-line); border-radius: 30px; padding: 62px 22px 28px; box-shadow: 6px 8px 0 var(--fb-line); transform: rotate(1deg); display: grid; gap: 22px; justify-self: center; width: calc(100% - 10px); max-width: 520px; }
-.fb-ticket::before { content: ""; position: absolute; left: 50%; top: 18px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--fb-paper); border: 3px solid var(--fb-line); }
-.fb-ticket__title { font-family: var(--fb-display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1; text-align: center; }
-.fb-ticket__list { display: grid; gap: 12px; }
-.fb-ticket__list li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; background: #ffffff; border: 3px solid var(--fb-line); border-radius: 16px; padding: 12px 14px 12px 12px; }
-.fb-ticket__list i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--fb-cyan); border: 3px solid var(--fb-line); }
-.fb-ticket__list svg { width: 18px; height: 18px; }
-.fb-ticket__list strong { display: block; font-family: var(--fb-display); font-weight: 400; font-size: 1.22rem; line-height: 1.15; }
-.fb-ticket__list span { font-weight: 700; font-size: 0.97rem; line-height: 1.4; }
-.fb-ticket__cta { display: grid; gap: 12px; justify-items: center; text-align: center; }
-.fb-ticket__cta p { font-weight: 700; font-size: 0.95rem; max-width: 30em; }
-@media (min-width: 900px) {
-  .fb-patreon__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 64px; }
-  .fb-ticket { padding: 66px 30px 32px; justify-self: end; width: 100%; transform: rotate(1.6deg); box-shadow: 9px 11px 0 var(--fb-line); }
-}
-
-/* ---------- closing call ---------- */
-.fb-close { background-color: var(--fb-blue); color: var(--fb-on-blue); --fb-line: #17104a; --fb-focus: #ffffff; padding-block: 76px 84px; }
-.fb-close__grid { display: grid; gap: 40px; align-items: center; }
-.fb-close__copy { display: grid; gap: 22px; justify-items: start; min-width: 0; }
-.fb-close__copy .fb-lede { max-width: 28em; }
-.fb-close__cta { display: flex; flex-wrap: wrap; gap: 14px; }
-.fb-close__snap { width: min(100%, 440px); transform: rotate(4deg); justify-self: center; }
-@media (min-width: 900px) {
-  .fb-close__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; }
-  .fb-close__snap { order: -1; transform: rotate(-4deg); }
-}
-
-/* ---------- footer ---------- */
-.fb-foot { background: var(--fb-night); color: var(--fb-night-ink); --fb-focus: var(--fb-cyan); padding-block: 44px 40px; }
-.fb-foot__grid { display: grid; gap: 28px; }
-.fb-foot__brand { display: flex; align-items: center; gap: 16px; }
-.fb-foot__brand img { width: 92px; height: 92px; border-radius: 22px; }
-.fb-foot__name { font-family: var(--fb-display); font-size: 1.9rem; line-height: 1; }
-.fb-foot__line { color: var(--fb-night-muted); font-weight: 700; margin-top: 4px; }
-.fb-foot__links { display: flex; flex-wrap: wrap; gap: 12px; }
-.fb-foot__fine { color: var(--fb-night-muted); font-size: 0.9rem; font-weight: 500; max-width: 46em; }
-.fb-foot .fb-btn { border-color: var(--fb-night-ink); box-shadow: 0 4px 0 var(--fb-blue); }
-.fb-foot .fb-btn:active { box-shadow: 0 0 0 var(--fb-blue); }
-@media (min-width: 760px) {
-  .fb-foot__grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .fb-foot__fine { grid-column: 1 / -1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fb *, .fb *::before, .fb *::after { animation: none !important; transition: none !important; }
-}
+@media(min-width:721px) and (max-width:800px){.meta .go{align-self:start}}
+@media(max-width:360px){.intro p{font-size:14px}.seller .button{font-size:13px}.turn .how{font-size:10px}}
+#angles [aria-pressed=true]{outline:none;box-shadow:0 0 0 2px #0e0c0e,0 0 0 4px var(--fire)}
+#angles button:focus-visible{outline:3px solid #7bcaff;outline-offset:5px}
+#guide .start{color:#c6c2c7;margin-top:24px;font-size:16px;max-width:85ch}
+#guide:has(.start) .recipe{margin-top:26px}
+#detail .frames img{height:clamp(200px,29vw,350px);max-height:50dvh;object-fit:contain}
+#detail .frames img[alt*="film"]{object-fit:cover}
+[data-key=arachnodude] .photo img{scale:1.31;transform-origin:49% 57%}
+#stage.print~.scene h1{width:min(38vw,570px)}
+#stage.print~.scene #description{font-size:11px}
+#storylink svg:last-child{width:15px}
+#collectionnote[data-i="2"] #storylink svg:last-child{display:none}
+@media(max-width:800px){#detail .frames img{height:26dvh;min-height:150px;max-height:300px}}
+@media(max-width:720px){#guide .start{font-size:15px;margin-top:17px}.meta .kicker{font-size:10px}.turn .kicker{font-size:10px}.turn .how{font-size:12px}#stage.print~.scene h1{width:min(100%,475px)}.intro p{max-width:39ch}.intro p br{display:none}.intro p br:after{content:' '}.intro p{line-height:1.4}}
+.intro p{max-width:39ch}
+@media(min-width:721px){#collectionnote.featured[data-i="2"]:before{background-position:center,right 49%}#collectionnote.featured[data-i="4"]:before{background-position:center,right 41%;background-size:auto,54% auto}}
+@media(max-width:720px){#collectionnote.featured[data-i="4"]:before{background-position:center,0% 42%;background-size:auto,145% auto}#collectionnote.featured[data-i="2"]:before{background-position:center,10% 45%}}
+@media(min-width:365px) and (max-width:720px){.intro p br{display:initial}.intro p{font-size:clamp(15px,4.1vw,18px);max-width:none}}
+@media(max-width:364px){.intro p{text-wrap:pretty}}
+@media(min-width:721px) and (max-width:920px){.facts{gap:0}.facts div+div{padding-left:10px;margin-left:10px}.intro p{font-size:16px}}
 </style>
 </head>
-<body>
-
-<div class="fb-page">
-
-<!-- ===== 1. Header ===== -->
-<header class="fb fb-header fb-layers">
-  <div class="fb-wrap fb-header__row">
-    <a class="fb-brand" href="#top" aria-label="Foorbits 3D, back to top">
-      <span class="fb-logo-tile"><img src="img/foorbits-logo.png" alt="Foorbits 3D logo: a neon filament spool inside a hexagon" width="512" height="512"></span>
-      <span class="fb-brand__name">Foorbits 3D</span>
-    </a>
-    <nav class="fb-header__links" aria-label="Main">
-      <a class="fb-header__jump" href="#featured">Featured</a>
-      <a class="fb-header__jump" href="#collections">Collections</a>
-      <a class="fb-btn fb-btn--small fb-btn--blue" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">MakerWorld</a>
-      <a class="fb-btn fb-btn--small" href="https://www.patreon.com/cw/Foorbits" target="_blank" rel="noopener">Patreon</a>
-    </nav>
-  </div>
-</header>
-
-<!-- ===== 2. Hero ===== -->
-<section class="fb fb-hero fb-layers" id="top">
-  <div class="fb-wrap fb-hero__grid">
-    <div class="fb-hero__copy">
-      <h1 class="fb-hero__title">
-        <span class="fb-hero__small">Small prints.</span>
-        <span class="fb-chunky fb-chunky--orange fb-hero__loud" data-text="Loud"><span>Loud</span></span>
-        <span class="fb-chunky fb-hero__pers" data-text="personalities."><span>personalities.</span></span>
-      </h1>
-      <p class="fb-lede">Original print-in-place toys with attitude. Flexi creatures, poseable heroes, dragons and desk buddies, free to download and very hard to print just one of.</p>
-      <div class="fb-hero__cta">
-        <a class="fb-btn fb-btn--big fb-btn--blue" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">Free downloads on MakerWorld</a>
-        <a class="fb-btn fb-btn--big" href="https://www.patreon.com/cw/Foorbits" target="_blank" rel="noopener">Sell prints? Join Patreon</a>
-      </div>
-    </div>
-    <div class="fb-fan">
-      <div class="fb-snap fb-fan__b"><img src="img/hippos.jpg" alt="A pile of smiling flexi hippos printed in purple, grey, orange, gold and ice blue" width="1200" height="900"></div>
-      <div class="fb-snap fb-fan__a"><img src="img/dragon.jpg" alt="An articulated dragon printed in red, orange and yellow, curled in a circle" width="1200" height="900"></div>
-      <div class="fb-snap fb-fan__c"><img src="img/sharks.jpg" alt="A big grinning flexi shark with two smaller sharks beside it" width="1200" height="900"></div>
-      <span class="fb-logo-tile fb-fan__logo"><img src="img/foorbits-logo.png" alt="Foorbits 3D logo" width="512" height="512"></span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 3. Numbers tape ===== -->
-<section class="fb fb-tape" aria-label="Foorbits 3D on MakerWorld in numbers">
-  <div class="fb-tape__strip">
-    <div class="fb-wrap">
-      <ul class="fb-tape__list">
-        <li class="fb-tape__item"><span class="fb-tape__num">75</span><span class="fb-tape__label">models</span></li>
-        <li class="fb-tape__item"><span class="fb-tape__num">25.4k</span><span class="fb-tape__label">downloads</span></li>
-        <li class="fb-tape__item"><span class="fb-tape__num">16.9k</span><span class="fb-tape__label">prints made</span></li>
-        <li class="fb-tape__item"><span class="fb-tape__num">3.2k</span><span class="fb-tape__label">followers</span></li>
-        <li class="fb-tape__src">Counted on MakerWorld, November 2026</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 4. Featured models (random on every load) ===== -->
-<section class="fb fb-feat" id="featured">
-  <div class="fb-wrap">
-    <div class="fb-feat__head">
-      <div>
-        <h2 class="fb-chunky fb-chunky--sun fb-h2" data-text="Fresh off the plate"><span>Fresh off the plate</span></h2>
-        <p class="fb-lede">Three picks from the shelf, dealt at random. Not your vibe? Deal again.</p>
-      </div>
-      <button class="fb-btn fb-btn--orange fb-shuffle" type="button" id="fb-shuffle">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        Shuffle the shelf
-      </button>
-    </div>
-    <div class="fb-feat__grid" id="fb-featured"></div>
-    <p class="fb-sr" id="fb-featured-status" role="status" aria-live="polite"></p>
-    <noscript><p class="fb-lede">The featured models need JavaScript. <a href="https://makerworld.com/en/@foorbits">See every model on MakerWorld.</a></p></noscript>
-    <div class="fb-feat__more">
-      <a class="fb-btn fb-btn--blue" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">See all 75 on MakerWorld</a>
-      <p>Every one is free to print for yourself.</p>
-    </div>
-  </div>
-  <template id="fb-card-tpl">
-    <a class="fb-card" target="_blank" rel="noopener">
-      <span class="fb-card__tag"></span>
-      <span class="fb-card__photo"><img alt="" width="1200" height="900"></span>
-      <span class="fb-card__body">
-        <span class="fb-card__name"></span>
-        <span class="fb-card__hook"></span>
-        <span class="fb-card__go">Get it on MakerWorld <i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></i></span>
-      </span>
-    </a>
-  </template>
-</section>
-
-<!-- ===== 5. Collections ===== -->
-<section class="fb fb-shelves fb-layers" id="collections">
-  <div class="fb-wrap">
-    <div class="fb-shelves__head">
-      <h2 class="fb-chunky fb-h2" data-text="Pick a shelf"><span>Pick a shelf</span></h2>
-      <p class="fb-lede">Four collections. Pick the one that matches your mood.</p>
-    </div>
-    <div class="fb-shelves__grid">
-      <a class="fb-block fb-block--art" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">
-        <span class="fb-block__photo"><img src="img/hero4.jpg" alt="Four poseable hero figures printed in different color schemes, lying side by side" width="1200" height="900" loading="lazy"></span>
-        <span class="fb-block__text">
-          <span class="fb-block__name">ArticuLeague</span>
-          <span class="fb-block__line">Poseable heroes and villains with rag-doll joints. Print, peel, strike a pose.</span>
-          <span class="fb-block__chip">10 print-ready heroes <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
-        </span>
-      </a>
-      <a class="fb-block fb-block--echo fb-block--tall" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">
-        <span class="fb-block__photo"><img src="img/dragon-head.jpg" alt="Close-up of an articulated dragon's head in orange and yellow with red spines" width="880" height="495" loading="lazy"></span>
-        <span class="fb-block__text">
-          <span class="fb-block__name">Echoes of Filament</span>
-          <span class="fb-block__line">Articulated dragons with lore. Every link moves and every one has a story.</span>
-          <span class="fb-block__chip">Meet the dragons <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
-        </span>
-      </a>
-      <a class="fb-block fb-block--pals fb-block--tall" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">
-        <span class="fb-block__photo"><img src="img/zoo.jpg" alt="Flexi hippos, monkeys and bunnies in many colors crowded together" width="1200" height="900" loading="lazy"></span>
-        <span class="fb-block__text">
-          <span class="fb-block__name">Print Pals</span>
-          <span class="fb-block__line">Friendly flexi animals. They wiggle, they grin, they multiply when you look away.</span>
-          <span class="fb-block__chip">16 flexi animals <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
-        </span>
-      </a>
-      <a class="fb-block fb-block--desk" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">
-        <span class="fb-block__photo"><img src="img/dinos.jpg" alt="Three tiny green sitting dinosaurs with big eyes" width="1100" height="825" loading="lazy"></span>
-        <span class="fb-block__text">
-          <span class="fb-block__name">Desk Buddies &amp; Minis</span>
-          <span class="fb-block__line">Little characters for desks, backpacks and keychains. Big moods, tiny bodies.</span>
-          <span class="fb-block__chip">13 desk buddies <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 6. Patreon ===== -->
-<section class="fb fb-patreon" id="patreon">
-  <div class="fb-wrap fb-patreon__grid">
-    <div class="fb-patreon__copy">
-      <h2 class="fb-chunky fb-chunky--cyan fb-h2" data-text="Selling prints? Make it official."><span>Selling prints? Make it official.</span></h2>
-      <p class="fb-lede">Every Foorbits model on MakerWorld is free to print for yourself. Selling prints at a craft fair, in your shop or online takes a commercial license, and Patreon is where you get one.</p>
-      <figure class="fb-snap fb-patreon__snap">
-        <img src="img/sharkpack.jpg" alt="Six grinning flexi sharks printed in grey, yellow, navy, green and pink" width="1200" height="900" loading="lazy">
-        <figcaption>One file. A whole table of them.</figcaption>
-      </figure>
-    </div>
-    <div class="fb-ticket fb-layers">
-      <h3 class="fb-ticket__title">The seller license</h3>
-      <ul class="fb-ticket__list">
-        <li><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><div><strong>Sell what you print</strong><span>Legal rights to sell physical prints of select Foorbits models.</span></div></li>
-        <li><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><div><strong>Easy downloads</strong><span>The print files in one place, ready for the plate.</span></div></li>
-        <li><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><div><strong>Early access</strong><span>New models land with members first.</span></div></li>
-        <li><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><div><strong>More toys</strong><span>Your support pays for the next batch of loud little guys.</span></div></li>
-      </ul>
-      <div class="fb-ticket__cta">
-        <a class="fb-btn fb-btn--big" href="https://www.patreon.com/cw/Foorbits" target="_blank" rel="noopener">Get the license on Patreon</a>
-        <p>Not a seller? Joining still keeps the filament flowing.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 7. Closing call ===== -->
-<section class="fb fb-close fb-layers">
-  <div class="fb-wrap fb-close__grid">
-    <div class="fb-close__copy">
-      <h2 class="fb-chunky fb-chunky--sun fb-h2" data-text="Your printer looks bored."><span>Your printer looks bored.</span></h2>
-      <p class="fb-lede">Give it something loud to do. Grab a free model tonight, or join the crew that sells them.</p>
-      <div class="fb-close__cta">
-        <a class="fb-btn fb-btn--big fb-btn--sun" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">Download free on MakerWorld</a>
-        <a class="fb-btn fb-btn--big" href="https://www.patreon.com/cw/Foorbits" target="_blank" rel="noopener">Join on Patreon</a>
-      </div>
-    </div>
-    <div class="fb-snap fb-close__snap"><img src="img/monkeydesk.jpg" alt="A small brown flexi monkey lying flat on a wooden desk" width="1100" height="825" loading="lazy"></div>
-  </div>
-</section>
-
-<!-- ===== 8. Footer ===== -->
-<footer class="fb fb-foot">
-  <div class="fb-wrap fb-foot__grid">
-    <div class="fb-foot__brand">
-      <img src="img/foorbits-logo.png" alt="Foorbits 3D logo" width="512" height="512" loading="lazy">
-      <div>
-        <p class="fb-foot__name">Foorbits 3D</p>
-        <p class="fb-foot__line">Small prints. Loud personalities.</p>
-      </div>
-    </div>
-    <div class="fb-foot__links">
-      <a class="fb-btn fb-btn--small fb-btn--blue" href="https://makerworld.com/en/@foorbits" target="_blank" rel="noopener">MakerWorld</a>
-      <a class="fb-btn fb-btn--small fb-btn--orange" href="https://www.patreon.com/cw/Foorbits" target="_blank" rel="noopener">Patreon</a>
-    </div>
-    <p class="fb-foot__fine">Free downloads are for personal use. Selling prints needs the commercial license on Patreon. &copy; 2026 Foorbits 3D.</p>
-  </div>
-</footer>
-
+<body id="top"><a href="#featured" class="skip">Skip to models</a>
+<header><div class="wrap head">
+<a class="brand" href="#top"><img src="assets/brand.webp" alt="" width="48" height="48"><b>Foorbits <em>3D</em></b></a>
+<nav id="links" aria-label="Main"><a href="#featured">Models</a><a href="#guide">Print guide</a><a href="#patreon">Sell your prints</a></nav>
+<a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/@foorbits" class="topcta">MakerWorld <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+<button hidden id="menu" aria-controls="links" aria-expanded="false" aria-label="Navigation"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div id="stage">
+<picture><source media="(max-width:720px)" srcset="assets/forge-m.webp"><img width="1920" height="1080" id="poster" fetchpriority="high" src="assets/forge.webp" alt="Cinderforge in the film, a red mechanical dragon with steel horns and glowing eyes"></picture>
+<video id="wake" muted playsinline preload="none" hidden aria-hidden="true"></video><div class="embers" aria-hidden="true"></div><img id="real" src="assets/thumb3.webp" alt="" hidden>
 </div>
-
-<script>
-(function () {
-  "use strict";
-
-  var PROFILE = "https://makerworld.com/en/@foorbits";
-
-  /* FEATURED MODELS. To add a model, add one line:
-     name, hook (one line), collection (must match a key in SHELVES), image, alt, link.
-     fresh: true marks the newest release: it is dealt first on every visit and wears a NEW sticker.
-     Move it to the next release when one comes out.
-     Models without a listing link yet point to the profile. */
-  var MODELS = [
-    { name: "Grumbles the Grumpy Cat", hook: "Flat on the floor and judging you.", collection: "Print Pals", image: "img/grumbles.jpg", alt: "Grumbles the Grumpy Cat, a black and white flexi cat lying down with a very grumpy face", link: "https://makerworld.com/en/models/1800386-grumbles-the-grumpy-cat-flexi-animal-toy" },
-    { name: "Meh the Frog", hook: "Green, unbothered, and there are a lot of him.", collection: "Desk Buddies & Minis", image: "img/meh.jpg", alt: "Meh the Frog, a sleepy-eyed green frog sitting on a stump above rows of tiny rainbow frogs", link: "https://makerworld.com/en/models/2738182-meh-the-frog-desk-buddy-mini-keychain" },
-    { name: "Ironbite", hook: "Green, armored and not here to make friends.", collection: "Print Pals", image: "img/ironbite.jpg", alt: "Ironbite, a green articulated crocodile with grey spikes and a grumpy eye", link: "https://makerworld.com/en/models/2419003-ironbite-the-corrupted-crocodile-flexi" },
-    { name: "Imma Pout", hook: "Purple, pink-eared and fully committed to the pout.", collection: "Desk Buddies & Minis", image: "img/immapout.jpg", alt: "Imma Pout, a purple baby elephant with a deep frown sitting among flowers", link: "https://makerworld.com/en/models/2715201-imma-pout-grumpy-elephant-desk-buddy" },
-    { name: "Scruffles the Highland Cow", hook: "Shaggy fringe, big horns, very good boy.", collection: "Print Pals", image: "img/scruffles.jpg", alt: "Scruffles the Highland Cow, a shaggy brown highland cow figure sitting in a field", link: "https://makerworld.com/en/models/2764718-scruffles-the-highland-cow-desk-buddy" },
-    { name: "Quackers the Grumpy Duck", hook: "Flexi ducks, all of them in a mood.", collection: "Print Pals", image: "img/quackers.jpg", alt: "Quackers the Grumpy Duck, a flock of grumpy-faced flexi ducks in yellow, brown and black, some sitting in baskets", link: "https://makerworld.com/en/models/2487401-quackers-the-grumpy-duck-with-easter-basket-add-on" },
-    { name: "Rumbles the Rhino", hook: "Grey, sturdy, print-in-place and ready to charge.", collection: "Print Pals", image: "img/rumble.jpg", alt: "Rumbles the Rhino, a grey articulated rhino standing in warm savanna light", link: "https://makerworld.com/en/models/2514304-rumbles-the-rhino-print-in-place-flexi-animal" },
-    { name: "ArachnoDude", hook: "A three-hour print with a serious case of rag doll.", collection: "ArticuLeague", image: "img/arachnodude.jpg", alt: "ArachnoDude, a red and blue poseable spider hero figure, hanging by one arm", link: "https://makerworld.com/en/models/1443602-arachnodude-articuleague-s1" },
-    { name: "Gamma Guy", hook: "Always angry. Extremely poseable.", collection: "ArticuLeague", image: "img/gammaguy.jpg", alt: "Gamma Guy, a green poseable figure with purple shorts flexing both arms", link: "https://makerworld.com/en/models/1437435-gamma-guy-articuleague-s1" },
-    { name: "Toxizen", hook: "Black, wiry and all teeth. Poseable to the fingertips.", collection: "ArticuLeague", image: "img/toxizen.jpg", alt: "Toxizen, a black poseable villain figure with a white spider mark on its chest and a toothy grin", link: "https://makerworld.com/en/models/2839870-toxizen-articuleague-s3" },
-    { name: "Flexasaurus Rex", hook: "Tiny arms, huge grin, articulated all the way down the tail.", collection: "Print Pals", image: "img/flexasaurus.jpg", alt: "Three grinning articulated T-Rex prints in brown, purple and dark green", link: "https://makerworld.com/en/models/1591962-flexasaurus-rex-articulated-flexi-t-rex" },
-    { name: "Stitchling", hook: "Stitched up, button-eyed and sitting pretty.", collection: "Desk Buddies & Minis", image: "img/stitchling.jpg", alt: "Stitchling, small sitting rag dolls with stitched mouths and button eyes in several colors", link: "https://makerworld.com/en/models/1657324-stitchling-the-rag-doll-keychain-toy" },
-    { name: "Mohawg", hook: "A bright pink pig with a blue mohawk.", collection: "Desk Buddies & Minis", image: "img/mohawg.jpg", alt: "Mohawg, a bright pink sitting pig with a blue mohawk and big blue eyes", link: "https://makerworld.com/en/models/2879507-mohawg-the-smiling-punk-pig-desk-buddy" },
-    { name: "Woolybean", hook: "Tiny highland cows with hearts. A 24 minute print.", collection: "Desk Buddies & Minis", image: "img/woolybean.jpg", alt: "Woolybean, a row of tiny highland cow prints in many colors holding pink hearts", link: "https://makerworld.com/en/models/2236421-woolybean-the-highland-cow-keychain-toy" },
-    { name: "Jinglehoof", fresh: true, hook: "Bumblehoof in a Christmas sweater. He says it itches.", collection: "Desk Buddies & Minis", image: "img/jinglehoof.jpg", alt: "Jinglehoof, a tiny highland cow in a red knit Christmas sweater with snowflakes", link: "https://makerworld.com/en/models/3600765" },
-    { name: "Magmaw", hook: "A great white who swam over a volcano. It did not improve his mood.", collection: "Print Pals", image: "img/magmaw.jpg", alt: "Magmaw, a black articulated great white shark print with orange lava cracks, a yellow belly and white teeth", link: "https://makerworld.com/en/models/3596505-magmaw-the-molten-great-white-shark-flexi" },
-    { name: "Orca the Killer Whale", hook: "Black and white flexi whale. Also a keychain.", collection: "Print Pals", image: "img/orca.jpg", alt: "Two black and white articulated orca prints, one with a keyring", link: "https://makerworld.com/en/models/2779816-orca-the-flexi-killer-whale" },
-    { name: "Bonkley the Hammerhead", hook: "A hammerhead shark with a very friendly face.", collection: "Print Pals", image: "img/bonkley.jpg", alt: "Bonkley the Hammerhead Shark, a grey flexi hammerhead lying on a sandy sea floor", link: "https://makerworld.com/en/models/2545112-bonkley-the-hammerhead-shark-print-pal-flexi" },
-    { name: "Bongo the Gorilla", hook: "A small gorilla with a big look.", collection: "Desk Buddies & Minis", image: "img/bongo.jpg", alt: "Bongo the Gorilla, a brown sitting gorilla figure in a jungle clearing", link: "https://makerworld.com/en/models/2851571-bongo-the-gorilla-desk-buddy" },
-    { name: "Nibbles the Flexi Capybara", hook: "Flat, chill and flexi from nose to tail.", collection: "Print Pals", image: "img/nibbles.jpg", alt: "Nibbles the Flexi Capybara, a brown articulated capybara lying down", link: "https://makerworld.com/en/models/2689034-nibbles-the-flexi-capybara" },
-    { name: "Tuskins", hook: "Little tusked pigs in every color.", collection: "Desk Buddies & Minis", image: "img/tuskins.jpg", alt: "Tuskins, small boar figures in orange, yellow, green and blue with a brown one in front", link: "https://makerworld.com/en/models/2658978-tuskins-the-wild-boar-desk-buddy-mini-keychain" },
-    { name: "A dragon with a temper", hook: "Three colors of flame, link after link after link.", collection: "Echoes of Filament", image: "img/dragon.jpg", alt: "An articulated dragon in red, orange and yellow, curled in a circle", link: PROFILE }
-  ];
-
-  var SHELVES = { "ArticuLeague": "art", "Echoes of Filament": "echo", "Print Pals": "pals", "Desk Buddies & Minis": "desk" };
-  var HOW_MANY = 3;                       /* cards dealt at a time */
-  var TILTS = [-3.2, 2.4, -1.8, 2.9];     /* degrees, reshuffled on every deal */
-
-  var grid = document.getElementById("fb-featured");
-  var tpl = document.getElementById("fb-card-tpl");
-  var button = document.getElementById("fb-shuffle");
-  var status = document.getElementById("fb-featured-status");
-  if (!grid || !tpl || !tpl.content) { return; }
-
-  var deck = [];
-  var showing = [];
-  var busy = false;
-  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function mix(list) {
-    for (var i = list.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = list[i]; list[i] = list[j]; list[j] = t;
-    }
-    return list;
+<div class="wrap scene">
+<div class="intro"><div class="kicker copper"><img width="31" height="31" src="assets/seal.webp" alt="">Echoes of Filament</div>
+<h1 id="name"><img src="assets/wordmark.webp" alt="Cinderforge"></h1>
+<p>A hammer for a tail. A spine full of gears. <br>A print-in-place dragon in 23 segments.</p>
+<div class="actions"><a class="button primary" href="https://makerworld.com/en/models/3810471-cinderforge-articulated-dragon-print-in-place" target="_blank" rel="noopener noreferrer">Print for free <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a><a class="button film" href="https://youtu.be/FD3J1nEJCCk" id="watch"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M8 5 19 12 8 19Z"/></svg></span>Watch trailer</a></div>
+</div>
+<div class="facts"><div><b>22</b> ball joints</div><div><b>0</b> supports</div><div><b>1–2</b> colors</div><a href="#guide"><span>360° view &amp; profiles</span> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<div id="gallery" hidden role="group" aria-label="Cinderforge gallery">
+<div class="viewline"><span id="description" class="kicker" aria-live="polite">Film still</span><span class="kicker" id="counter">01 / 05</span><button id="quick"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> See real print</button></div>
+<div id="angles">
+<button aria-label="Film still" aria-pressed="true"><img src="assets/frame.webp" alt=""></button>
+<button aria-label="Real print, front view" aria-pressed="false"><img src="assets/thumb3.webp" alt=""></button>
+<button aria-label="Real print, tail and joints" aria-pressed="false"><img src="assets/thumb4.webp" alt=""></button>
+<button aria-label="Real print, coiled overhead" aria-pressed="false"><img src="assets/thumb2.webp" alt=""></button>
+<button aria-label="Real print, single color" aria-pressed="false"><img src="assets/thumb1.webp" alt=""></button>
+</div></div></div>
+</section>
+<section class="catalog" id="featured" aria-labelledby="catalogtitle">
+<div class="wrap">
+<div class="toolbar"><div><div class="kicker"><span class="bars"></span>Model shelf</div><h2 id="catalogtitle">Small prints<span>.</span> Loud personalities<span>.</span></h2></div>
+<button class="outline" id="shuffle" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.7 0 3-1.8 4-3.4M14 9c1-1.4 2-3 4-3h3m-3-3 3 3-3 3"/></svg> Shuffle</button></div>
+<div id="collections"><div class="filters" role="group" aria-label="Filter collections" hidden><button type="button" aria-pressed="true" data-filter="0">All models</button><button type="button" aria-pressed="false" data-filter="1">Print Pals</button><button type="button" aria-pressed="false" data-filter="2">Echoes of Filament</button><button type="button" aria-pressed="false" data-filter="3">Desk Buddies & Minis</button><button type="button" aria-pressed="false" data-filter="4">ArticuLeague</button></div>
+<div id="collectionnote" hidden><img class="mark" alt=""><div><p></p><a id="storylink" target="_blank" rel="noopener noreferrer" href="https://youtu.be/jzxY4JosE7c"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M8 5 19 12 8 19Z"/></svg> <span>Studio reel</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></div></div>
+<div role="status" id="notice" class="sr"></div>
+<div class="grid" id="grid"><article data-family="1" data-key="paddles"><div class="photo"><img width="640" height="450" src="assets/paddles.webp" loading="lazy" alt="An articulated green sea turtle swimming through a reef"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/3798418-paddles-articulated-sea-turtle-print-in-place" target="_blank" rel="noopener noreferrer" aria-label="Meet Paddles">Paddles</a></h3><p>Sea turtle · Six moving joints</p></div><a class="go" href="https://makerworld.com/en/models/3798418-paddles-articulated-sea-turtle-print-in-place" target="_blank" rel="noopener noreferrer" aria-label="Print Paddles on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="grumbles"><div class="photo"><img width="640" height="450" src="assets/real-grumbles.webp" loading="lazy" alt="Black and white printed cat with a pink nose"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/1800386-grumbles-the-grumpy-cat-flexi-animal-toy" target="_blank" rel="noopener noreferrer" aria-label="Meet Grumbles">Grumbles</a></h3><p>Grumpy cat · Flexi</p></div><a class="go" href="https://makerworld.com/en/models/1800386-grumbles-the-grumpy-cat-flexi-animal-toy" target="_blank" rel="noopener noreferrer" aria-label="Print Grumbles on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="2" data-key="ice"><div class="photo"><img width="640" height="450" src="assets/ice.webp" loading="lazy" alt="An ice dragon with crystal spines"></div><div class="meta"><div><span class="kicker">Echoes of Filament</span><h3><a class="pick" href="https://makerworld.com/en/models/1470007-cryoshade-the-glacier-spined-wyrm" target="_blank" rel="noopener noreferrer" aria-label="Meet Cryoshade">Cryoshade</a></h3><p>Glacier-spined dragon</p></div><a class="go" href="https://makerworld.com/en/models/1470007-cryoshade-the-glacier-spined-wyrm" target="_blank" rel="noopener noreferrer" aria-label="Print Cryoshade on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="ironbite"><div class="photo"><img width="640" height="450" src="assets/ironbite.webp" loading="lazy" alt="Printed green crocodile with steel-colored teeth and spikes"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/2419003-ironbite-the-corrupted-crocodile-flexi" target="_blank" rel="noopener noreferrer" aria-label="Meet Ironbite">Ironbite</a></h3><p>Armored crocodile · Flexi</p></div><a class="go" href="https://makerworld.com/en/models/2419003-ironbite-the-corrupted-crocodile-flexi" target="_blank" rel="noopener noreferrer" aria-label="Print Ironbite on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="4" data-key="arachnodude"><div class="photo"><img width="640" height="450" src="assets/arachnodude.webp" loading="lazy" alt="Red and blue ArachnoDude crouching in the arena"></div><div class="meta"><div><span class="kicker">ArticuLeague</span><h3><a class="pick" href="https://makerworld.com/en/models/1443602-arachnodude-articuleague-s1" target="_blank" rel="noopener noreferrer" aria-label="Meet ArachnoDude">ArachnoDude</a></h3><p>Web-slinging ragdoll</p></div><a class="go" href="https://makerworld.com/en/models/1443602-arachnodude-articuleague-s1" target="_blank" rel="noopener noreferrer" aria-label="Print ArachnoDude on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="pout"><div class="photo"><img width="640" height="450" src="assets/pout.webp" loading="lazy" alt="A tiny frowning purple elephant"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2715201-imma-pout-grumpy-elephant-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Meet Imma Pout">Imma Pout</a></h3><p>Grumpy elephant</p></div><a class="go" href="https://makerworld.com/en/models/2715201-imma-pout-grumpy-elephant-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Print Imma Pout on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="rex"><div class="photo"><img width="640" height="450" src="assets/rex.webp" loading="lazy" alt="A green T. rex baring a row of teeth"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/1591962-flexasaurus-rex-articulated-flexi-t-rex" target="_blank" rel="noopener noreferrer" aria-label="Meet Flexasaurus Rex">Flexasaurus Rex</a></h3><p>Articulated T. rex</p></div><a class="go" href="https://makerworld.com/en/models/1591962-flexasaurus-rex-articulated-flexi-t-rex" target="_blank" rel="noopener noreferrer" aria-label="Print Flexasaurus Rex on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="2" data-key="plate3"><div class="photo"><img width="640" height="450" src="assets/plate3.webp" loading="lazy" alt="A red and silver mechanical dragon curled on a build plate"></div><div class="meta"><div><span class="kicker">Echoes of Filament</span><h3><a class="pick" href="https://makerworld.com/en/models/3810471-cinderforge-articulated-dragon-print-in-place" target="_blank" rel="noopener noreferrer" aria-label="Meet Cinderforge">Cinderforge</a></h3><p>Hammer-tailed dragon</p></div><a class="go" href="https://makerworld.com/en/models/3810471-cinderforge-articulated-dragon-print-in-place" target="_blank" rel="noopener noreferrer" aria-label="Print Cinderforge on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="meh"><div class="photo"><img width="640" height="450" src="assets/meh.webp" loading="lazy" alt="A little green frog with sleepy eyes"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2738182-meh-the-frog-desk-buddy-mini-keychain" target="_blank" rel="noopener noreferrer" aria-label="Meet Meh the Frog">Meh the Frog</a></h3><p>Frog · Mini keychain</p></div><a class="go" href="https://makerworld.com/en/models/2738182-meh-the-frog-desk-buddy-mini-keychain" target="_blank" rel="noopener noreferrer" aria-label="Print Meh the Frog on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="2" data-key="lion"><div class="photo"><img width="640" height="450" src="assets/lion.webp" loading="lazy" alt="A golden lion dragon with a red mane"></div><div class="meta"><div><span class="kicker">Echoes of Filament</span><h3><a class="pick" href="https://makerworld.com/en/models/1601069-overlord-highmane-articulated-lion-dragon-flexi" target="_blank" rel="noopener noreferrer" aria-label="Meet Overlord Highmane">Overlord Highmane</a></h3><p>Articulated lion dragon</p></div><a class="go" href="https://makerworld.com/en/models/1601069-overlord-highmane-articulated-lion-dragon-flexi" target="_blank" rel="noopener noreferrer" aria-label="Print Overlord Highmane on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="cow"><div class="photo"><img width="640" height="450" src="assets/cow.webp" loading="lazy" alt="A shaggy highland cow perched on a turntable"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2764718-scruffles-the-highland-cow-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Meet Scruffles">Scruffles</a></h3><p>Highland cow</p></div><a class="go" href="https://makerworld.com/en/models/2764718-scruffles-the-highland-cow-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Print Scruffles on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="duck"><div class="photo"><img width="640" height="450" src="assets/duck.webp" loading="lazy" alt="An unimpressed yellow duck"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/2487401-quackers-the-grumpy-duck-with-easter-basket-add-on" target="_blank" rel="noopener noreferrer" aria-label="Meet Quackers">Quackers</a></h3><p>Grumpy duck</p></div><a class="go" href="https://makerworld.com/en/models/2487401-quackers-the-grumpy-duck-with-easter-basket-add-on" target="_blank" rel="noopener noreferrer" aria-label="Print Quackers on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="2" data-key="molten"><div class="photo"><img width="640" height="450" src="assets/molten.webp" loading="lazy" alt="A molten gear dragon in the forge"></div><div class="meta"><div><span class="kicker">Echoes of Filament</span><h3><a class="pick" href="https://makerworld.com/en/models/1399888-cindercoil-the-molten-gear-dragon" target="_blank" rel="noopener noreferrer" aria-label="Meet Cindercoil">Cindercoil</a></h3><p>Molten gear dragon</p></div><a class="go" href="https://makerworld.com/en/models/1399888-cindercoil-the-molten-gear-dragon" target="_blank" rel="noopener noreferrer" aria-label="Print Cindercoil on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="magmaw"><div class="photo"><img width="640" height="450" src="assets/magmaw.webp" loading="lazy" alt="Magmaw, a black articulated great white shark print with orange lava cracks, a yellow belly and white teeth"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/3596505-magmaw-the-molten-great-white-shark-flexi" target="_blank" rel="noopener noreferrer" aria-label="Meet Magmaw">Magmaw</a></h3><p>Five-segment shark</p></div><a class="go" href="https://makerworld.com/en/models/3596505-magmaw-the-molten-great-white-shark-flexi" target="_blank" rel="noopener noreferrer" aria-label="Print Magmaw on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="rumble"><div class="photo"><img width="640" height="450" src="assets/rumble.webp" loading="lazy" alt="Rumbles the Rhino, a grey articulated rhino standing in warm savanna light"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/2514304-rumbles-the-rhino-print-in-place-flexi-animal" target="_blank" rel="noopener noreferrer" aria-label="Meet Rumbles the Rhino">Rumbles the Rhino</a></h3><p>Articulated rhino</p></div><a class="go" href="https://makerworld.com/en/models/2514304-rumbles-the-rhino-print-in-place-flexi-animal" target="_blank" rel="noopener noreferrer" aria-label="Print Rumbles the Rhino on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="4" data-key="gammaguy"><div class="photo"><img width="640" height="450" src="assets/gammaguy.webp" loading="lazy" alt="Gamma Guy landing in a burst of green light"></div><div class="meta"><div><span class="kicker">ArticuLeague</span><h3><a class="pick" href="https://makerworld.com/en/models/1437435-gamma-guy-articuleague-s1" target="_blank" rel="noopener noreferrer" aria-label="Meet Gamma Guy">Gamma Guy</a></h3><p>Superpowered ragdoll</p></div><a class="go" href="https://makerworld.com/en/models/1437435-gamma-guy-articuleague-s1" target="_blank" rel="noopener noreferrer" aria-label="Print Gamma Guy on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="4" data-key="toxizen"><div class="photo"><img width="640" height="450" src="assets/toxizen.webp" loading="lazy" alt="A grinning Toxizen closing in"></div><div class="meta"><div><span class="kicker">ArticuLeague</span><h3><a class="pick" href="https://makerworld.com/en/models/2839870-toxizen-articuleague-s3" target="_blank" rel="noopener noreferrer" aria-label="Meet Toxizen">Toxizen</a></h3><p>Three-color villain</p></div><a class="go" href="https://makerworld.com/en/models/2839870-toxizen-articuleague-s3" target="_blank" rel="noopener noreferrer" aria-label="Print Toxizen on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="stitchling"><div class="photo"><img width="640" height="450" src="assets/stitchling.webp" loading="lazy" alt="Stitchling, small sitting rag dolls with stitched mouths and button eyes in several colors"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/1657324-stitchling-the-rag-doll-keychain-toy" target="_blank" rel="noopener noreferrer" aria-label="Meet Stitchling">Stitchling</a></h3><p>Pocket doll · Keychain option</p></div><a class="go" href="https://makerworld.com/en/models/1657324-stitchling-the-rag-doll-keychain-toy" target="_blank" rel="noopener noreferrer" aria-label="Print Stitchling on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="mohawg"><div class="photo"><img width="640" height="450" src="assets/mohawg.webp" loading="lazy" alt="Mohawg, a bright pink sitting pig with a blue mohawk and big blue eyes"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2879507-mohawg-the-smiling-punk-pig-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Meet Mohawg">Mohawg</a></h3><p>Punk rock pig</p></div><a class="go" href="https://makerworld.com/en/models/2879507-mohawg-the-smiling-punk-pig-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Print Mohawg on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="woolybean"><div class="photo"><img width="640" height="450" src="assets/woolybean.webp" loading="lazy" alt="Woolybean, a row of tiny highland cow prints in many colors holding pink hearts"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2236421-woolybean-the-highland-cow-keychain-toy" target="_blank" rel="noopener noreferrer" aria-label="Meet Woolybean">Woolybean</a></h3><p>Mini Highland cow</p></div><a class="go" href="https://makerworld.com/en/models/2236421-woolybean-the-highland-cow-keychain-toy" target="_blank" rel="noopener noreferrer" aria-label="Print Woolybean on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="jinglehoof"><div class="photo"><img width="640" height="450" src="assets/jinglehoof.webp" loading="lazy" alt="Jinglehoof, a tiny highland cow in a red knit Christmas sweater with snowflakes"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/3600765" target="_blank" rel="noopener noreferrer" aria-label="Meet Jinglehoof">Jinglehoof</a></h3><p>Holiday Highland cow</p></div><a class="go" href="https://makerworld.com/en/models/3600765" target="_blank" rel="noopener noreferrer" aria-label="Print Jinglehoof on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="orca"><div class="photo"><img width="640" height="450" src="assets/orca.webp" loading="lazy" alt="Two black and white articulated orca prints, one with a keyring"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/2779816-orca-the-flexi-killer-whale" target="_blank" rel="noopener noreferrer" aria-label="Meet Orca the Killer Whale">Orca the Killer Whale</a></h3><p>Flexi whale · Keychain option</p></div><a class="go" href="https://makerworld.com/en/models/2779816-orca-the-flexi-killer-whale" target="_blank" rel="noopener noreferrer" aria-label="Print Orca the Killer Whale on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="bonkley"><div class="photo"><img width="640" height="450" src="assets/bonkley.webp" loading="lazy" alt="Bonkley the Hammerhead Shark, a grey flexi hammerhead lying on a sandy sea floor"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/2545112-bonkley-the-hammerhead-shark-print-pal-flexi" target="_blank" rel="noopener noreferrer" aria-label="Meet Bonkley the Hammerhead">Bonkley the Hammerhead</a></h3><p>Hammerhead shark</p></div><a class="go" href="https://makerworld.com/en/models/2545112-bonkley-the-hammerhead-shark-print-pal-flexi" target="_blank" rel="noopener noreferrer" aria-label="Print Bonkley the Hammerhead on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="bongo"><div class="photo"><img width="640" height="450" src="assets/bongo.webp" loading="lazy" alt="Bongo the Gorilla, a brown sitting gorilla figure in a jungle clearing"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2851571-bongo-the-gorilla-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Meet Bongo the Gorilla">Bongo the Gorilla</a></h3><p>Gorilla desk buddy</p></div><a class="go" href="https://makerworld.com/en/models/2851571-bongo-the-gorilla-desk-buddy" target="_blank" rel="noopener noreferrer" aria-label="Print Bongo the Gorilla on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="1" data-key="nibbles"><div class="photo"><img width="640" height="450" src="assets/nibbles.webp" loading="lazy" alt="Nibbles the Flexi Capybara, a brown articulated capybara lying down"></div><div class="meta"><div><span class="kicker">Print Pals</span><h3><a class="pick" href="https://makerworld.com/en/models/2689034-nibbles-the-flexi-capybara" target="_blank" rel="noopener noreferrer" aria-label="Meet Nibbles the Flexi Capybara">Nibbles the Flexi Capybara</a></h3><p>Articulated capybara</p></div><a class="go" href="https://makerworld.com/en/models/2689034-nibbles-the-flexi-capybara" target="_blank" rel="noopener noreferrer" aria-label="Print Nibbles the Flexi Capybara on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article>
+<article data-family="3" data-key="tuskins"><div class="photo"><img width="640" height="450" src="assets/tuskins.webp" loading="lazy" alt="Tuskins, small boar figures in orange, yellow, green and blue with a brown one in front"></div><div class="meta"><div><span class="kicker">Desk Buddies & Minis</span><h3><a class="pick" href="https://makerworld.com/en/models/2658978-tuskins-the-wild-boar-desk-buddy-mini-keychain" target="_blank" rel="noopener noreferrer" aria-label="Meet Tuskins">Tuskins</a></h3><p>Boar · Two sizes</p></div><a class="go" href="https://makerworld.com/en/models/2658978-tuskins-the-wild-boar-desk-buddy-mini-keychain" target="_blank" rel="noopener noreferrer" aria-label="Print Tuskins on MakerWorld">Print <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></article></div>
+<div class="more"><button class="outline" id="more" hidden>Show more <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/@foorbits">All models on MakerWorld <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
+</div>
+</section>
+<section id="guide" tabindex="-1"><div class="wrap guide">
+<div class="guideCopy"><div class="kicker copper"><span class="bars"></span>Print guide</div>
+<h2>On the plate<span>.</span></h2>
+<div class="choices" role="group" aria-label="Choose print guide" hidden><button aria-pressed="true" aria-controls="dragon">Cinderforge</button><button aria-pressed="false" aria-controls="paddles">Paddles</button></div>
+</div>
+<p class="start">Choose a profile below, select your printer on MakerWorld, then check the plate in Bambu Studio.</p><article class="recipe" id="dragon"><div class="instructions"><h3>Cinderforge</h3>
+<p>All 23 segments print together at full size. The 22 ball joints let the body curl and bend. The jaw and gears stay fixed.</p>
+<p>Use a 0.4 mm nozzle, 0.20 mm layers, three walls and 12% gyroid infill. Leave supports off.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/models/3810471-cinderforge-articulated-dragon-print-in-place#profileId-4395152"><i class="swatch steel"></i>1 color <small>5 h 16 min</small><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/models/3810471-cinderforge-articulated-dragon-print-in-place#profileId-4395151"><i class="swatch red"></i>2 colors · AMS <small>10 h 37 min</small><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+<small>MakerWorld profiles · Estimates for the X1 Carbon</small></div>
+<figure class="turn"><div class="rotation"><img id="spin" loading="lazy" src="assets/angle00.webp" width="800" height="600" draggable="false" alt="Two-color render of the final Cinderforge coiled on a dark plate"></div>
+<figcaption><span class="kicker">Final paint · 3D render</span><span id="degree" hidden>000°</span></figcaption>
+<div class="scrub" hidden><button id="prev" aria-label="Turn left"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><input aria-label="Rotate Cinderforge in degrees" id="dial" type="range" min="0" max="354" value="0" step="6"><button id="next" aria-label="Turn right"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><p class="how" hidden>Drag to turn · Arrows turn 6° at a time</p></figure></article>
+<article class="recipe" id="paddles">
+<div class="instructions"><h3>Paddles</h3><p>Leave the head, tail and four flippers in their original positions. Print flat without supports. For the four-color print, map green, brown, tan and black in that order.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/models/3798418-paddles-articulated-sea-turtle-print-in-place#profileId-4378830"><i class="swatch blue"></i>1 color <small>Cyan</small><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/models/3798418-paddles-articulated-sea-turtle-print-in-place#profileId-4378829"><i class="swatch four"></i>4 colors · AMS <small>Four spools</small><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a><small>MakerWorld profiles · Six moving joints</small></div>
+<figure class="turn"><img loading="lazy" id="ocean" src="assets/turtle.webp" width="1100" height="825" alt="Four-color Paddles on the printer"><figcaption><span class="kicker">Paddles · Real print</span><button id="swap" hidden>See one color <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></figcaption></figure></article>
+<noscript><p><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/models/3810471-cinderforge-articulated-dragon-print-in-place">Cinderforge on MakerWorld ↗</a></p></noscript>
+</div></section>
+<section id="patreon"><div class="wrap seller">
+<div class="prints"><figure><img alt="A heap of 3D printed hippos in purple, gray, orange and yellow" loading="lazy" width="800" height="600" src="assets/real-hippos.webp"></figure><figure><img alt="A lineup of printed animal characters" loading="lazy" width="800" height="600" src="assets/real-zoo.webp"></figure><figure><img alt="A family of grinning shark prints" loading="lazy" width="800" height="600" src="assets/real-sharks.webp"></figure></div>
+<div><div class="kicker"><span class="bars"></span>Commercial license</div><h2>From your printer to a market table<span>.</span></h2>
+<p>One hippo for your desk? Print for free. A whole herd for Saturday’s market? Start with the seller membership.</p>
+<p>Check which designs are covered on Patreon before selling physical prints. Keep your membership active while you sell, and keep the digital files to yourself.</p>
+<a class="button dark" href="https://www.patreon.com/cw/Foorbits">Check eligible models on Patreon <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><a class="brand" href="#top"><img width="45" height="45" src="assets/brand.webp" alt=""><b>Foorbits <em>3D</em></b></a>
+<strong>Small prints. Loud personalities.</strong><div><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/en/@foorbits">MakerWorld <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/cw/Foorbits">Patreon <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@foorbits3264">YouTube <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></div>
+<div class="last"><span>© 2026 Foorbits 3D</span><details><summary>Studio numbers</summary><p>In November 2026, our 75 models on MakerWorld had 25.4k downloads and 16.9k prints. 3.2k makers followed the studio.</p></details>
+<details><summary>Credits</summary><p>Designs, films and photos by Foorbits 3D. Music in Cinderforge is <a target="_blank" rel="noopener noreferrer" href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Prelude%20and%20Action.mp3">Prelude and Action</a> by Kevin MacLeod, edited and mixed under <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a download href="assets/Mona-Sans-OFL.txt">Mona Sans</a> and <a download href="assets/Departure-Mono-OFL.txt">Departure Mono</a> are distributed under the SIL Open Font License.</p></details>
+</div></div></footer>
+<dialog id="detail" aria-labelledby="character"><div class="dialogbar"><span id="series" class="kicker"></span><button id="dismiss" aria-label="Close model details"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+<div class="spread"><div class="frames"><img id="cover" alt=""><div id="reel" role="group" aria-label="Model views"></div></div><div class="bio"><h2 id="character"></h2><p id="tale"></p><div class="note"><b class="kicker"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7 12 2 22 7 12 12Z M2 12l10 5 10-5M2 17l10 5 10-5"/></svg> Print tip</b><p id="tip"></p></div>
+<a class="button primary" target="_blank" rel="noopener noreferrer" id="get">Print on MakerWorld <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+<div class="secondary"><a id="read" href="#guide">Print guide <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a id="trailer" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M8 5 19 12 8 19Z"/></svg> <span></span></a></div></div></div></dialog>
+<dialog id="cinema" aria-label="Cinderforge trailer"><div class="dialogbar"><b>Cinderforge</b><button id="close" aria-label="Close film"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+<video controls playsinline preload="none" poster="assets/forge-m.webp" width="960" height="540"><track kind="captions" srclang="en" label="English" default></video>
+<div class="moviebar"><span>“Prelude and Action” by Kevin MacLeod, edited and mixed · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/FD3J1nEJCCk">YouTube <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div></dialog>
+<script>(()=>{
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const show=(e,yes)=>e.hidden=!yes,press=(list,k)=>list.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+const fade=e=>{if(!calm.matches&&e.animate)e.animate([{opacity:.5},{opacity:1}],{duration:220,easing:'ease-out'})};
+const menu=$('#menu'),nav=$('#links'),mobile=matchMedia('(max-width:800px)');
+function expand(v){menu.setAttribute('aria-expanded',v);nav.classList.toggle('open',v);if(v)nav.querySelector('a').focus()}
+menu.onclick=()=>expand(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus()}});
+function resize(){expand(false);show(menu,mobile.matches)}
+mobile.addEventListener('change',resize);resize();
+const buttons=all('#angles button'),stage=$('#stage'),picture=$('#real');
+const shots=[['','Film still'],['plate3','Prototype print · Front'],['plate4','Prototype print · Tail'],['plate2','Prototype print · Coiled'],['plate1','Real print · One color']];
+let index=0,token=0;
+const captions=['Film still','Real print, earlier two-color paint, front','Real print, earlier two-color paint, tail','Real print, earlier two-color paint, coiled','Real print, single color'];
+buttons.forEach((el,i)=>el.setAttribute('aria-label',captions[i]));
+async function select(i,focus=false){
+ still();index=(i+shots.length)%shots.length;
+ const turn=++token, [file,name]=shots[index];
+ press(buttons,index);if(focus)buttons[index].focus({preventScroll:true});
+ if(file){
+ const img=new Image();img.src=({plate1:'assets/plate1.webp',plate2:'assets/plate2.webp',plate3:'assets/plate3.webp',plate4:'assets/plate4.webp'})[file];
+ try{await img.decode()}catch(e){if(turn===token){select(0);$('#description').textContent='Photo unavailable'}return}
+ if(turn!==token)return;
+ picture.src=img.src;picture.alt='Cinderforge. '+name;
+ }
+ show(picture,!!file);stage.classList.toggle('print',!!file);
+ $('#poster').setAttribute('aria-hidden',!!file);
+ $('#description').textContent=name;$('#counter').textContent='0'+(index+1)+' / 05';
+ fade(file?picture:$('#poster'));
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+$('#quick').onclick=()=>select(1,true);
+$('#gallery').onkeydown=e=>{const k={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:4}[e.key];if(k!==undefined){e.preventDefault();select(k,true)}};
+let start=null;
+stage.onpointerdown=e=>{if(e.isPrimary){stage.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY]}};
+stage.onpointercancel=()=>start=null;
+stage.onpointerup=e=>{if(start&&Math.abs(e.clientX-start[0])>50&&Math.abs(e.clientY-start[1])<65)select(index+(e.clientX<start[0]?1:-1));start=null};
+show($('#gallery'),true);
+const grid=$('#grid'),cards=all('#grid article'),filters=all('.filters button'),shuffle=$('#shuffle'),more=$('#more'),status=$('#notice');
+let current=0,order=cards.slice(),limit=6;
+function draw(){
+ order.forEach((c,i)=>{show(c,i<limit);grid.append(c)});
+ cards.filter(c=>!order.includes(c)).forEach(c=>show(c,false));
+ show(more,limit<order.length);
+ status.textContent='Showing '+Math.min(limit,order.length)+' of '+order.length+' picks. '+order.slice(0,Math.min(limit,3)).map(c=>c.querySelector('h3').textContent).join(', ');
+}
+filters.forEach((b,i)=>b.onclick=()=>{
+ note(i);current=i;limit=6;press(filters,i);
+ order=cards.filter(c=>!i||Number(c.dataset.family)===i);draw();fade(grid);
+});
+shuffle.onclick=()=>{
+ const before=order.slice(0,Math.min(3,limit));
+ order=cards.filter(c=>!current||Number(c.dataset.family)===current);
+ for(let j=order.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
+ if(order.length>=6)order=order.filter(x=>!before.includes(x)).concat(order.filter(x=>before.includes(x)));
+ if(order[0]===before[0])order.push(order.shift());
+ limit=6;draw();fade(grid)
+};
+more.onclick=()=>{const prev=limit;limit+=6;draw();order[prev]?.querySelector('a').focus({preventScroll:true});order[prev]?.scrollIntoView({block:'nearest'})};
+draw();
+['.filters','#shuffle','.choices'].forEach(s=>show($(s),true));
+const opts=all('.choices button');
+function recipe(n){press(opts,n);opts.forEach((b,i)=>show(document.getElementById(b.getAttribute('aria-controls')),n===i))}
+opts.forEach((b,i)=>b.onclick=()=>recipe(i));recipe(0);
+$('.facts a').onclick=()=>recipe(0);
+const d=$('#cinema'),video=$('#cinema video');
+if(d.showModal){
+ $('#watch').onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+ if(!video.hasAttribute('src')){
+  const track=$('track');
+  track.src='data:text/vtt;base64,V0VCVlRUCgowMDowMC4wNDAgLS0+IDAwOjAyLjE5MApbR2VhcnMgZW5nYWdlLiBEcnVtcyBidWlsZC5dCgowMDowMi4yMDAgLS0+IDAwOjA0LjQyMApbSWNlIGNyYWNrbGVzLl0KCjAwOjA0LjYwMCAtLT4gMDA6MDYuMDUwCltGaXJlIHdob29zaGVzIHBhc3QuIEljZSBhbnN3ZXJzLl0KCjAwOjA2LjA2MCAtLT4gMDA6MDguNTIwCltBIGxvdyBydXNoIGJ1aWxkcyB0byBhIHNocmllay5dCgowMDowOC41NTAgLS0+IDAwOjExLjI1MApbVGh1bmRlcm91cyBjb2xsaXNpb24uIEJsYXN0cyBmbHkgYmFjayBhbmQgZm9ydGguXQoKMDA6MTEuNDAwIC0tPiAwMDoxMy40OTAKW0hpZ2htYW5lIGdyb3dscy5dCgowMDoxMy41NTAgLS0+IDAwOjE1LjI3MApbSmF3cyBzbmFwLiBNZXRhbCBncm9hbnMgYW5kIHNwbGludGVycy5dCgowMDoxNS4zNjAgLS0+IDAwOjE3LjI2MApbR2VhcnMgY2xhdHRlciBhY3Jvc3Mgc3RvbmUuXQoKMDA6MTcuMzMwIC0tPiAwMDoxOS4wMzAKW1R3byBmYWludCBoZWFydGJlYXRzLiBMb3cgc3RyaW5ncyByaXNlLl0KCjAwOjE5LjA0MCAtLT4gMDA6MjAuMjEwCltBIHNvZnQgcGlhbm8gYW5zd2Vycy5dCgowMDoyMC4yNTAgLS0+IDAwOjIyLjk4MApbQSBzaW5nbGUgc3BhcmsgY2hpbWVzIGluIHRoZSBkZXB0aHMuXQoKMDA6MjMuNzAwIC0tPiAwMDoyNC42MDAKW0EgZGVlcGVyIGhlYXJ0YmVhdCBhbnN3ZXJzLl0KCjAwOjI0LjYyMCAtLT4gMDA6MjYuMzYwCltIZWF2eSBnZWFycyB0dXJuIGZhc3Rlci5dCgowMDoyNi40MzAgLS0+IDAwOjI3Ljg2MApbUGViYmxlcyByYXR0bGUuXQoKMDA6MjcuOTAwIC0tPiAwMDozMC40NjAKW1N0b25lIGNyYWNrcy4gVGhlIHJ1bWJsZSBidWlsZHMuXQoKMDA6MzAuNTAwIC0tPiAwMDozMy40MzAKW1RoZSBncm91bmQgZXJ1cHRzLiBNdXNpYyBzdXJnZXMuXQoKMDA6MzMuNTAwIC0tPiAwMDozNi4yOTAKW0NpbmRlcmZvcmdlIHJvYXJzLl0KCjAwOjM2LjMwMCAtLT4gMDA6MzguMzQwCltUaGUgcm9hciBlY2hvZXMuIENsYXdzIHNjcmFwZSBvbiBzdG9uZS5dCgowMDozOC43NDAgLS0+IDAwOjQwLjkyMApbVGhlIHBpYW5vIHJldHVybnMgaW4gYSBsb3dlciByZWdpc3Rlci5dCgowMDo0MS4wMDAgLS0+IDAwOjQzLjM0MApbQW4gaXJvbiBjbGFuZyByaW5ncyBvdXQuXQoKMDA6NDMuNTAwIC0tPiAwMDo0Ni40NTAKW1JoeXRobWljIGNsaWNrcyBidWlsZCB3aXRoIHRoZSBkcnVtcy5dCgowMDo0Ni41OTAgLS0+IDAwOjQ5LjU5MApbVGhlIGpvaW50cyBjbGljayBpbiBzZXF1ZW5jZS5dCgowMDo0OS43MDAgLS0+IDAwOjUxLjk2MApbVGhlIG9yY2hlc3RyYSBzd2VsbHMuXQoKMDA6NTIuMDAwIC0tPiAwMDo1NS45NjAKW1RocmVlIHNvZnQgc3dlZXBzIG92ZXIgdGhlIHN0cmluZ3MuXQoKMDA6NTYuMDAwIC0tPiAwMDo1OS45MTAKW0dlYXJzIGxvY2suIFRoZSBmaW5hbCBjaG9yZCBmYWRlcy5dCg==';video.src='assets/film.mp4';
+ }
+ still();d.showModal();if(video.currentTime>.1)video.currentTime=0;video.play().catch(()=>{})
+ };
+ $('#close').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d)d.close()};
+ d.onclose=()=>{video.pause()}
+}
+const srcs=["assets/angle00.webp","assets/angle01.webp","assets/angle02.webp","assets/angle03.webp","assets/angle04.webp","assets/angle05.webp","assets/angle06.webp","assets/angle07.webp","assets/angle08.webp","assets/angle09.webp","assets/angle10.webp","assets/angle11.webp","assets/angle12.webp","assets/angle13.webp","assets/angle14.webp","assets/angle15.webp","assets/angle16.webp","assets/angle17.webp","assets/angle18.webp","assets/angle19.webp","assets/angle20.webp","assets/angle21.webp","assets/angle22.webp","assets/angle23.webp","assets/angle24.webp","assets/angle25.webp","assets/angle26.webp","assets/angle27.webp","assets/angle28.webp","assets/angle29.webp","assets/angle30.webp","assets/angle31.webp","assets/angle32.webp","assets/angle33.webp","assets/angle34.webp","assets/angle35.webp","assets/angle36.webp","assets/angle37.webp","assets/angle38.webp","assets/angle39.webp","assets/angle40.webp","assets/angle41.webp","assets/angle42.webp","assets/angle43.webp","assets/angle44.webp","assets/angle45.webp","assets/angle46.webp","assets/angle47.webp","assets/angle48.webp","assets/angle49.webp","assets/angle50.webp","assets/angle51.webp","assets/angle52.webp","assets/angle53.webp","assets/angle54.webp","assets/angle55.webp","assets/angle56.webp","assets/angle57.webp","assets/angle58.webp","assets/angle59.webp"],stories={"paddles":{"story":"Paddles followed the moon all the way to your desk. Could you leave that lamp on for one more lap?","tip":"Print flat with supports off. Leave the head, tail and four flippers where they are on the plate."},"grumbles":{"story":"Grumbles was sound asleep when the printer chimed. He’s been staring at the power button ever since.","tip":"Want a bigger cat? Pick the XXL four-color AMS profile so you can leave the joint spacing as designed."},"ice":{"story":"After a thousand winters under the ice, Cryoshade woke to the unmistakable smell of hot gears.","tip":"Look under the nose for one tiny support. Steady the head as you ease it off, keeping clear of the crystal spines."},"rex":{"story":"Rex can smell the cookie in your pocket. Those little arms are counting on you to meet him halfway.","tip":"Pick Speedy Saurus for a one-spool print or Primeval Pop for the four-color AMS version."},"pout":{"story":"Imma Pout asked for the biggest cupcake. Unfortunately, the little one had a cherry.","tip":"For a hand-painted elephant, start with the 100 mm Paint Ready profile. A little pink inside each ear frames that frown."},"ironbite":{"story":"Ironbite plays hide-and-seek in the reeds. A glint of sun on one steel tooth gives him away every time.","tip":"Remove the small supports at the tail before flexing the body. The jaw stays fixed."},"plate3":{"story":"Cindercoil’s last spark slips through a crack in the stone. Far below, Cinderforge answers with one slow tap of his tail.","tip":"Keep all 23 pieces together at full scale and leave supports off. The 22 ball joints move, while the jaw and gears stay fixed."},"meh":{"story":"The pond elected Meh mayor in a landslide. His entire acceptance speech was one long blink.","tip":"Both little frogs are listed at 25 mm. Pick Miniature for the frog on its own or Keychain for a ring loop."},"lion":{"story":"The First Maker printed Highmane to keep the peace. He’s worn a path between the fire and ice dragons ever since.","tip":"Zoom in on the chin in your slicer preview. Highmane’s print notes recommend a light support there."},"cow":{"story":"Scruffles sat down for a quick trim and came home with two ribbons and the comb still in there somewhere.","tip":"Take the hair supports out in small pieces. Brace each lock close to the head so you don’t pull on the tips."},"duck":{"story":"Quackers counted every egg in the basket. Then he counted the chocolate ones and demanded a recount.","tip":"Choose Quackers Mini for the duck. The Easter Basket has its own profile if you want to print the pair."},"molten":{"story":"The forge-king made one mistake. He left Cindercoil alone with an iron chain and a belly full of lava.","tip":"For a two-tone dragon, use Emberbound Terror and give the gears a contrasting spool. Leave supports off."},"magmaw":{"story":"Ever since that shortcut through the volcano, the whole reef can see Magmaw sneaking up in the dark.","tip":"Print all five segments flat in one piece without supports. Once the plate cools, try each of the four hinges in turn."},"rumble":{"story":"Rumbles tiptoed past a sleeping Grumbles. Three paper clips and a pencil rolled off the desk.","tip":"On the single-color print, pick out both horns and the toenails in ivory. Keep paint out of the leg joints."},"arachnodude":{"story":"ArachnoDude swung in to save the day and got tangled in a hoodie string. Could you give him a lift?","tip":"Look for the four-color profile labeled with 0.2 mm layers, three walls and 35% infill."},"gammaguy":{"story":"Gamma Guy heard your printer was jammed. He’s brought both fists and absolutely no idea how printers work.","tip":"Printing on an A1 mini? Look for Gamma Guy’s dedicated A1 Mini profile and check the plate layout before you slice."},"toxizen":{"story":"When the arena lights went out, a very long grin in the ring got a little wider.","tip":"Use the three-color AMS profile with supports off. Zoom in on the sliced grin to check the color of those teeth."},"stitchling":{"story":"Stitchling keeps every secret you whisper on the way home. A stitched smile has its advantages.","tip":"Printing with one spool? Pocket Hex has the keychain loop and Spool Spirit is the little seated figure."},"mohawg":{"story":"With the whole barn asleep, Mohawg checks the mic with one very polite little oink.","tip":"In the four-color preview, look for blue eyes to match the mohawk and black eyebrows to match the hooves."},"woolybean":{"story":"Woolybean carried that heart all the way across the pasture. Go on, it’s for you.","tip":"Check the plate for the tiny tab on the keychain version. Pick the cow without a tab for a shelf sitter."},"jinglehoof":{"story":"Jinglehoof says the sweater itches. He’s asked for the same one in green.","tip":"To change the sweater, swap the red in slot 2 for Mistletoe Green on the four-color profile."},"orca":{"story":"Orca has a knack for surfacing just as you start patting your pockets for the keys.","tip":"Choose the two-color Keychain profile for the loop. Both Orca profiles use 0.16 mm layers and print without supports."},"bonkley":{"story":"Bonkley can see both sides of the reef at once. He still swims into the same rock every Tuesday.","tip":"Try the one-color Paint Ready profile. A tiny white dot on each dark eye gives that wide face a friendly glint."},"bongo":{"story":"Bongo learned to drum on an empty spool. Every time you finish a roll, his kit gets a little bigger.","tip":"Bongo sits in a fixed pose. Lift him around the belly to spare the little tuft of hair on top."},"nibbles":{"story":"Nibbles has a busy afternoon planned. At three, he’ll scoot over to the sunny side of the desk.","tip":"To try the first joint, hold the cheeks in one hand and the next section in the other. Keep your fingers off the ears."},"tuskins":{"story":"Tuskins is certain he dug up a truffle under your keyboard. You recognize a corner of last Tuesday’s toast.","tip":"Choose the 25 mm Miniature for a pocket boar or the 100 mm Desk Buddy for a closer look at those tusks."}};
+const wake=$('#wake'),sparks=$('.embers');
+function still(){if(!wake.hidden&&!index)$("#description").textContent="Film still";wake.pause();show(wake,false);sparks.replaceChildren()}
+const screenOK=matchMedia('(min-width:1001px)');
+function awaken(){
+ if(token||!screenOK.matches||calm.matches||navigator.connection?.saveData||index||document.hidden||$('dialog[open]')||window.scrollY>100)return;
+ wake.muted=true;wake.src='assets/wake.mp4';
+ wake.onplaying=()=>{
+  if(index||token||calm.matches||!screenOK.matches||document.hidden||document.querySelector("dialog[open]"))return still();
+  show(wake,true);$('#description').textContent='In the film';fade(wake);
+  for(let n=0;n<18;n++){
+   const i=document.createElement('i');i.style.cssText='left:'+(12+84*Math.random())+'%;animation-delay:'+Math.random()*1.2+'s';sparks.append(i)
   }
+ };
+ wake.onended=still;wake.play().catch(still)
+}
+window.addEventListener('load',awaken,{once:true});calm.addEventListener('change',still);screenOK.addEventListener('change',still);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)still()});
+const spin=$('#spin'),dial=$('#dial'),degrees=$('#degree');
+let drag=null,revision=0;const preload=[];
+function rotate(v){
+ v=(v+6000)%60;
+ const n=++revision;
+ dial.value=v*6;
+ function load(k){
+   const key=(k+60)%60;
+   if(!preload[key]){
+    const img=new Image();img.src=srcs[key];preload[key]=img;
+   }
+   return preload[key]
+ }
+ const chosen=load(v);
+ const render=()=>{if(n===revision){
+   spin.src=srcs[v];degrees.textContent=String(v*6).padStart(3,'0')+'°';spin.dataset.angle=v;
+   for(let j=1;j<=3;j++){load(v+j);load(v-j)}
+ }};
+ chosen.onerror=()=>{delete preload[v];if(n===revision)dial.value=(spin.dataset.angle||0)*6};
+ if(chosen.naturalWidth)render();else if(chosen.complete)chosen.onerror();else chosen.onload=render
+}
+$('#prev').onclick=()=>rotate(+dial.value/6-1);$('#next').onclick=()=>rotate(+dial.value/6+1);dial.oninput=()=>rotate(+dial.value/6);
+spin.onpointerdown=e=>{if(e.isPrimary&&e.button===0){spin.setPointerCapture(e.pointerId);drag=[e.clientX,+dial.value/6]}};
+spin.onpointermove=e=>{if(drag&&e.isPrimary){const k=drag[1]+Math.round(60*(e.clientX-drag[0])/spin.clientWidth);if(k!==+dial.value/6)rotate(k)}};
+spin.onlostpointercapture=()=>drag=null;
+['.scrub','#degree','.how','#swap','#collectionnote'].forEach(s=>show($(s),true));
+const ocean=$('#ocean'),swap=$('#swap');let blue=false;
+swap.onclick=()=>{blue=!blue;ocean.src=blue?'assets/sea3.webp':'assets/turtle.webp';ocean.alt=blue?'Blue single-color print of Paddles':'Four-color Paddles on the printer';swap.firstChild.nodeValue=blue?'See four colors ':'See one color ';fade(ocean)};
+const worlds=[
+ ['26 studio picks. Choose a character for its story and print tips.','Studio reel','https://youtu.be/jzxY4JosE7c'],
+ ['A whole zoo of moving parts. Keep an eye on the teeth.','Paddles trailer','https://youtube.com/shorts/LW-NWrBovBk'],
+ ['Cindercoil’s last spark just woke something much bigger.','Cinderforge trailer','https://youtu.be/FD3J1nEJCCk'],
+ ['They’ve taken over the desk. You can keep the keyboard.','Studio reel','https://youtu.be/jzxY4JosE7c'],
+ ['Lord Ruin wants the world. The heroes would settle for a rematch.','ArticuLeague trailer','https://youtu.be/kHeUgLhxFOI']
+];
+const series=[
+ null,['assets/paddles-logo.webp','assets/paddles.webp'],['assets/echoes.webp','assets/duel.webp'],[null,'assets/pout.webp'],['assets/league.webp','assets/ruin.webp']
+];
+function note(i){
+ const line=$('#collectionnote'),mark=$('#collectionnote .mark');
+ line.classList.toggle('featured',!!i);line.dataset.i=i;
+ show(mark,!!series[i]?.[0]);
+ if(series[i]?.[0])mark.src=series[i][0];
+ if(i)line.style.setProperty('--banner','url("'+series[i][1]+'")');
+ const [title,film,url]=worlds[i];$('#collectionnote p').textContent=title;$('#storylink span').textContent=film;$('#storylink').href=url}
+note(0);
+$('#storylink').onclick=e=>{if(current===2&&d.showModal&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();$('#watch').click()}};
+$('#trailer').onclick=e=>{if($('#trailer').href===$('#watch').href&&d.showModal&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();detail.close();$('#watch').click()}};
+const detail=$('#detail'),cover=$('#cover'),bar=$('#reel');
+const pictures={
+ paddles:[['assets/turtle.webp','Four colors'],['assets/sea2.webp','Shell'],['assets/sea3.webp','One color'],['assets/sea4.webp','Tail'],['assets/sea5.webp','Head on']],
+ plate3:[['assets/angle00.webp','Final render'],['assets/plate1.webp','One color'],['assets/plate4.webp','Prototype']],
+ ironbite:[['assets/blueiron.webp','One color']],
+ rex:[['assets/real-flexasaurus.webp','Print']],cow:[['assets/real-scruffles.webp','Cover']],duck:[['assets/real-quackers.webp','Print']],pout:[['assets/real-immapout.webp','Cover']],meh:[['assets/real-meh.webp','Cover']]
+};
+function openCard(c){
+ still();const key=c.dataset.key,name=c.querySelector('h3').textContent,story=stories[key],img=c.querySelector('img');
+ $('#series').textContent=c.querySelector('.kicker').textContent;$('#character').textContent=name;
+ $('#tale').textContent=story.story;$('#tip').textContent=story.tip;
+ $('#get').href=c.querySelector('.go').href;
+ let guideKey=key==='paddles'?1:0;
+ show($('#read'),key==='plate3'||key==='paddles');
+ $('#read').onclick=()=>{detail.close();recipe(guideKey);$('#guide').focus({preventScroll:true})};
+ const film=worlds[key==='paddles'?1:c.dataset.family==='2'?2:c.dataset.family==='4'?4:0];
+ $('#trailer').href=film[2];$('#trailer span').textContent=film[1];
+ const shots=[[img.src,key==='plate3'?'Prototype front':key==='ironbite'?'Four colors':'Film still'],...(pictures[key]||[])];
+ bar.replaceChildren();show(bar,shots.length>1);
+ function view(i){cover.src=shots[i][0];cover.alt=i===0?img.alt:name+' · '+shots[i][1];press([...bar.children],i);fade(cover)}
+ if(shots.length>1)shots.forEach(([src,label],i)=>{const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>view(i);bar.append(btn)});
+ view(0);detail.showModal();detail.scrollTop=0
+}
+if(detail.showModal)cards.forEach(c=>{const a=c.querySelector('.pick');a.setAttribute('aria-haspopup','dialog');a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openCard(c)}});
+$('#dismiss').onclick=()=>detail.close();
+detail.onclick=e=>{if(e.target===detail)detail.close()};
 
-  function allIndexes() { return MODELS.map(function (_, i) { return i; }); }
-
-  /* Deal from a shuffled deck so a shuffle never repeats a card that is on the table. */
-  function draw(n) {
-    var hand = [];
-    n = Math.min(n, MODELS.length);
-    while (hand.length < n) {
-      if (!deck.length) {
-        deck = mix(allIndexes()).filter(function (i) { return hand.indexOf(i) < 0 && showing.indexOf(i) < 0; });
-        if (!deck.length) { deck = mix(allIndexes()).filter(function (i) { return hand.indexOf(i) < 0; }); }
-        if (!deck.length) { break; }
-      }
-      hand.push(deck.pop());
-    }
-    showing = hand;
-    return hand;
-  }
-
-  function makeCard(model, slot, tilt, animate) {
-    var card = tpl.content.firstElementChild.cloneNode(true);
-    var tag = card.querySelector(".fb-card__tag");
-    var img = card.querySelector("img");
-    card.href = model.link || PROFILE;
-    card.style.setProperty("--fb-tilt", tilt + "deg");
-    card.style.setProperty("--fb-i", slot);
-    tag.textContent = model.collection;
-    tag.setAttribute("data-shelf", SHELVES[model.collection] || "pals");
-    img.src = model.image;
-    img.alt = model.alt || model.name;
-    card.querySelector(".fb-card__name").textContent = model.name;
-    card.querySelector(".fb-card__hook").textContent = model.hook;
-    if (model.fresh) {
-      var fresh = document.createElement("span");
-      fresh.className = "fb-card__new";
-      fresh.textContent = "New!";
-      card.insertBefore(fresh, tag.nextSibling);
-    }
-    if (animate) { card.classList.add("is-in"); }
-    return card;
-  }
-
-  function deal(animate) {
-    var hand = draw(HOW_MANY);
-    var tilts = mix(TILTS.slice());
-    var names = [];
-    var piece = document.createDocumentFragment();
-    hand.forEach(function (index, slot) {
-      var model = MODELS[index];
-      names.push(model.name);
-      piece.appendChild(makeCard(model, slot, tilts[slot % tilts.length], animate));
-    });
-    grid.textContent = "";
-    grid.appendChild(piece);
-    return names;
-  }
-
-  function shuffle() {
-    if (busy) { return; }
-    if (calm) {
-      status.textContent = "Now showing: " + deal(false).join(", ") + ".";
-      return;
-    }
-    busy = true;
-    button.classList.add("is-busy");
-    grid.style.minHeight = grid.offsetHeight + "px";
-    Array.prototype.forEach.call(grid.children, function (card) { card.classList.add("is-out"); });
-    window.setTimeout(function () {
-      status.textContent = "Now showing: " + deal(true).join(", ") + ".";
-      window.setTimeout(function () {
-        grid.style.minHeight = "";
-        button.classList.remove("is-busy");
-        busy = false;
-      }, 760);
-    }, 380);
-  }
-
-  /* First deal of a visit: the newest release is always on the table, in the first spot. */
-  deck = mix(allIndexes().filter(function (i) { return !MODELS[i].fresh; }))
-    .concat(allIndexes().filter(function (i) { return MODELS[i].fresh; }));
-  deal(false);
-  if (button) { button.addEventListener("click", shuffle); }
-
-  /* Fetch the rest of the photos quietly so a shuffle never deals a blank card. */
-  window.addEventListener("load", function () {
-    window.setTimeout(function () {
-      MODELS.forEach(function (model) { var pic = new Image(); pic.src = model.image; });
-    }, 600);
-  });
+document.documentElement.classList.add('active')
 })();
-</script>
-</body>
-</html>
+</script></body></html>
